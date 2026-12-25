@@ -1,7 +1,6 @@
 ﻿"""Rừng cô lập học các phép chia ngẫu nhiên trên sản phẩm đạt."""
 from sklearn.ensemble import IsolationForest
-from src.preprocessing import SEED
-
+from src.baseline import SEED
 
 def candidates():
     for samples in (128, 512):

@@ -1,0 +1,22 @@
+{
+  "version": "2.4",
+  "champion": "XGBoost",
+  "rows": 236750,
+  "defects": 1376,
+  "models": [
+    "IF",
+    "LOF",
+    "RF",
+    "LightGBM",
+    "XGBoost",
+    "LightGBM_L10",
+    "XGBoost_L50"
+  ],
+  "test_used": true,
+  "model_refitted": false,
+  "status": "PASS",
+  "locked_models": 7,
+  "random_baseline": true,
+  "dataset_integrity": "PASS",
+  "champion_selected_on": "validation"
+}

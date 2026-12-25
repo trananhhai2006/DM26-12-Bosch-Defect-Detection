@@ -1,0 +1,12 @@
+{
+  "version": "2.2",
+  "source_fingerprint": "be3902c02d49f747dd38c476c855c160563ece824f38598b78ba1c4e50d94dae",
+  "tuning_digest": "c98332d507d87305d6cd2e75f46c90ac7697a2fc8389cf70aeaf49d4c0019e81",
+  "seed": 42,
+  "levels": [
+    10,
+    25,
+    50,
+    100
+  ]
+}

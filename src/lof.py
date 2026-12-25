@@ -3,8 +3,7 @@ from sklearn.decomposition import PCA
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from src.preprocessing import SEED
-
+from src.baseline import SEED
 
 def candidates():
     for neighbors in (15, 35):

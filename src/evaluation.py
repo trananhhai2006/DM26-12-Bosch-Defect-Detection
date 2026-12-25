@@ -141,3 +141,273 @@ def final_evaluation():
     (METRICS / "test.json").write_text(json.dumps(dict(transform=transform, models=rows), indent=2), encoding="utf8")
     draw_results(y, scores, comparison)
     return comparison
+
+
+# ============================================================
+# EVALUATION V2.4
+# Đánh giá thống nhất theo ngân sách kiểm tra sản phẩm
+# ============================================================
+
+from sklearn.metrics import (
+    auc,
+    roc_auc_score
+)
+
+
+# Đơn vị: phần nghìn.
+# 5  = 0.5%
+# 10 = 1.0%
+# 20 = 2.0%
+
+BUDGETS = (5, 10, 20)
+
+
+def validate_scores(labels, scores):
+    """
+    Kiểm tra tính hợp lệ của nhãn và điểm dự đoán.
+
+    Labels:
+        0 - Sản phẩm bình thường.
+        1 - Sản phẩm lỗi.
+
+    Scores:
+        Điểm rủi ro.
+        Điểm càng cao, mức ưu tiên kiểm tra càng lớn.
+    """
+
+    y = np.asarray(labels)
+    values = np.asarray(scores)
+
+    if y.ndim != 1:
+        raise ValueError(
+            "Nhãn phải là mảng một chiều."
+        )
+
+    if values.ndim != 1:
+        raise ValueError(
+            "Điểm phải là mảng một chiều."
+        )
+
+    if y.shape != values.shape:
+        raise ValueError(
+            "Số lượng nhãn và điểm không khớp."
+        )
+
+    if len(y) == 0:
+        raise ValueError(
+            "Dữ liệu đánh giá rỗng."
+        )
+
+    if not np.isin(y, [0, 1]).all():
+        raise ValueError(
+            "Nhãn chỉ được chứa 0 hoặc 1."
+        )
+
+    if set(np.unique(y)) != {0, 1}:
+        raise ValueError(
+            "Dữ liệu phải chứa đủ hai lớp."
+        )
+
+    if values.dtype.kind not in "fiu":
+        raise ValueError(
+            "Điểm dự đoán phải là dữ liệu số thực."
+        )
+
+    if not np.isfinite(values).all():
+        raise ValueError(
+            "Điểm chứa NaN hoặc Infinity."
+        )
+
+    # Chuyển kiểu sau khi kiểm tra hợp lệ.
+    y = y.astype(np.uint8, copy=False)
+
+    # Tránh lỗi đổi dấu trên số nguyên không dấu.
+    if values.dtype.kind in "iu":
+        values = values.astype(np.float64)
+
+    return y, values
+
+
+def assess(labels, scores):
+    """
+    Đánh giá mô hình theo ngân sách kiểm tra.
+
+    Ngân sách:
+        0.5%, 1%, 2%.
+
+    Chỉ số:
+        TP - True Positive.
+        FP - False Positive.
+        FN - False Negative.
+        TN - True Negative.
+
+        Precision - Độ chính xác trong nhóm kiểm tra.
+        Recall - Tỷ lệ lỗi được phát hiện.
+        MCC - Hệ số tương quan Matthews.
+        Lift - Mức cải thiện so với ngẫu nhiên.
+        Expected Hits - Số lỗi kỳ vọng ngẫu nhiên.
+        AP - Average Precision.
+        PR-AUC - Diện tích dưới đường Precision-Recall.
+        ROC-AUC - Diện tích dưới đường ROC.
+
+    Giữ nguyên công thức thực nghiệm V2.4.
+    """
+
+    y, scores = validate_scores(
+        labels,
+        scores
+    )
+
+    # Stable Sort bảo toàn thứ tự ban đầu
+    # khi nhiều sản phẩm có cùng điểm.
+
+    order = np.argsort(
+        -scores,
+        kind="stable"
+    )
+
+    total = len(y)
+    total_defects = int(y.sum())
+    total_normal = total - total_defects
+
+    prevalence = y.mean()
+
+    # ========================================================
+    # CHỈ SỐ CHẤT LƯỢNG XẾP HẠNG
+    # ========================================================
+
+    precision_curve, recall_curve, _ = (
+        precision_recall_curve(
+            y,
+            scores
+        )
+    )
+
+    common = {
+        "ap": float(
+            average_precision_score(
+                y,
+                scores
+            )
+        ),
+
+        "pr_auc": float(
+            auc(
+                recall_curve,
+                precision_curve
+            )
+        ),
+
+        "roc_auc": float(
+            roc_auc_score(
+                y,
+                scores
+            )
+        )
+    }
+
+    rows = []
+
+    # ========================================================
+    # ĐÁNH GIÁ THEO TỪNG NGÂN SÁCH
+    # ========================================================
+
+    for budget in BUDGETS:
+
+        k = total * budget // 1000
+
+        if k < 1:
+            raise ValueError(
+                "Cần ít nhất 200 sản phẩm "
+                "để đánh giá ngân sách 0,5%."
+            )
+
+        predicted = np.zeros(
+            total,
+            dtype=bool
+        )
+
+        predicted[order[:k]] = True
+
+        # Confusion Matrix - Ma trận nhầm lẫn.
+
+        tp = int(y[predicted].sum())
+        fp = k - tp
+        fn = total_defects - tp
+        tn = total_normal - fp
+
+        if min(tp, fp, fn, tn) < 0:
+            raise ValueError(
+                "Confusion Matrix không hợp lệ."
+            )
+
+        if tp + fp + fn + tn != total:
+            raise ValueError(
+                "Sai tổng số sản phẩm."
+            )
+
+        rows.append({
+
+            # Các trường gốc của V2.4.
+            "budget": budget / 10,
+            "k": k,
+            "hits": tp,
+            "missed": fn,
+            "false_checks": fp,
+
+            "precision": tp / k,
+            "recall": tp / y.sum(),
+
+            "mcc": float(
+                matthews_corrcoef(
+                    y,
+                    predicted
+                )
+            ),
+
+            "lift": tp / k / prevalence,
+
+            "expected_hits": (
+                k * prevalence
+            ),
+
+            **common
+
+        })
+
+    return rows
+
+
+def confusion_at_budget(labels, scores, budget=1.0):
+    """
+    Trả về đầy đủ Confusion Matrix
+    tại ngân sách kiểm tra được chọn.
+    """
+
+    rows = assess(labels, scores)
+
+    selected = next(
+        (
+            row for row in rows
+            if row["budget"] == budget
+        ),
+        None
+    )
+
+    if selected is None:
+        raise ValueError(
+            "Ngân sách phải là 0.5, 1.0 hoặc 2.0."
+        )
+
+    tp = selected["hits"]
+    fp = selected["false_checks"]
+    fn = selected["missed"]
+
+    tn = len(labels) - tp - fp - fn
+
+    return {
+        "TP": tp,
+        "FP": fp,
+        "FN": fn,
+        "TN": tn
+    }

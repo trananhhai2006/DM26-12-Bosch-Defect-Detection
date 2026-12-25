@@ -1,0 +1,8 @@
+{
+  "feature_dir": "D:\\DM26-12-Bosch-Defect-Detection\\results\\study_v2\\feature_sets",
+  "source_digest": "bdf6963fe155f9a01e6531aaa58cfa2ba96a7cbdd2a21a977cc21164be5524ce",
+  "seed": 42,
+  "cuda": true,
+  "threads": 4,
+  "screening_version": "2.1"
+}

@@ -1,0 +1,11 @@
+{
+  "pipeline_version": "2.1",
+  "expected_trials": 21,
+  "completed_trials": 21,
+  "failed_trials": 0,
+  "cuda_enabled": true,
+  "elapsed_seconds": 472.7818915000007,
+  "test_used": false,
+  "model_locked": false,
+  "status": "PASS"
+}

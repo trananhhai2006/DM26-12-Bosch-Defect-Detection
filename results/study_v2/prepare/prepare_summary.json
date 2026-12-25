@@ -1,0 +1,87 @@
+{
+  "pipeline_version": "2.0",
+  "data_directory": "D:\\DM26-12-Bosch-Defect-Detection\\data\\processed\\week1_v2",
+  "fit_split": "train",
+  "fit_response": 0,
+  "missing_threshold": 0.95,
+  "imputation": "median",
+  "dtype": "float32",
+  "batch_size": 2048,
+  "median_group_size": 32,
+  "schema": {
+    "normal_rows": 70612,
+    "raw": 968,
+    "retained": 476,
+    "removed": 492,
+    "routes": 2338,
+    "features": 536,
+    "route_features": 60,
+    "missing_threshold": 0.95,
+    "empty_normal_rows": 56,
+    "fit_seconds": 16.729270100000576
+  },
+  "group_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "transform_audits": [
+    {
+      "split": "train",
+      "rows": 74739,
+      "features": 536,
+      "dtype": "float32",
+      "filled_values": 22398821,
+      "changed_observed_values": 0,
+      "incorrect_median_fills": 0,
+      "insufficient_data": 58,
+      "insufficient_data_defects": 2,
+      "unseen_route_products": 261,
+      "elapsed_seconds": 9.06359280000106,
+      "status": "PASS"
+    },
+    {
+      "split": "validation",
+      "rows": 236749,
+      "features": 536,
+      "dtype": "float32",
+      "filled_values": 70897625,
+      "changed_observed_values": 0,
+      "incorrect_median_fills": 0,
+      "insufficient_data": 0,
+      "insufficient_data_defects": 0,
+      "unseen_route_products": 3763,
+      "elapsed_seconds": 27.134743500000695,
+      "status": "PASS"
+    }
+  ],
+  "matrix_audits": [
+    {
+      "split": "train",
+      "rows": 74739,
+      "features": 536,
+      "dtype": "float32",
+      "mismatched_values": 0,
+      "nonfinite_values": 0,
+      "id_mismatches": 0,
+      "label_mismatches": 0,
+      "insufficient_flag_mismatches": 0,
+      "status": "PASS"
+    },
+    {
+      "split": "validation",
+      "rows": 236749,
+      "features": 536,
+      "dtype": "float32",
+      "mismatched_values": 0,
+      "nonfinite_values": 0,
+      "id_mismatches": 0,
+      "label_mismatches": 0,
+      "insufficient_flag_mismatches": 0,
+      "status": "PASS"
+    }
+  ],
+  "test_materialized": false,
+  "elapsed_seconds": 88.43311989999893,
+  "status": "PASS"
+}

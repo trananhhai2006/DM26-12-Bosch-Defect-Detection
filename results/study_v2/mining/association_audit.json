@@ -1,0 +1,8 @@
+{
+  "apriori_itemsets": 2736,
+  "fpgrowth_itemsets": 2736,
+  "only_apriori": 0,
+  "only_fpgrowth": 0,
+  "mismatched_counts": 0,
+  "status": "PASS"
+}

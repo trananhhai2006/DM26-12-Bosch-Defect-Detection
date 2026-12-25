@@ -1,0 +1,10 @@
+{
+  "sample_rows": 1024,
+  "sample_defects": 3,
+  "features": 968,
+  "trees": 100,
+  "additivity_pass": true,
+  "split": "validation",
+  "scale": "raw_margin",
+  "seed": 42
+}

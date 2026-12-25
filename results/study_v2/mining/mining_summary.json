@@ -1,0 +1,21 @@
+{
+  "pipeline_version": "2.3",
+  "completed_stages": 8,
+  "train_rows": 74739,
+  "validation_rows": 236749,
+  "stations": 50,
+  "apriori_itemsets": 2736,
+  "fpgrowth_itemsets": 2736,
+  "filtered_rules": 53,
+  "validated_rules": 15,
+  "association_audit": "PASS",
+  "label_budget_trials": 12,
+  "champion": "XGBoost",
+  "champion_configuration": "F3",
+  "champion_trees": 100,
+  "validation_hits": 298,
+  "test_used": false,
+  "model_locked": false,
+  "elapsed_seconds": 143.2884097999995,
+  "status": "PASS"
+}
