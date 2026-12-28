@@ -1,0 +1,7 @@
+﻿file,split,modality,rows,columns,features,duplicate_ids,unknown_ids,missing_ids,same_id_order,lines,line_station_pairs,station_patterns,missing_rate,all_missing_columns,all_missing_rows,infinity_values,execution_seconds
+train_numeric.csv,train,numeric,1183747,970,968,0,0,0,True,4,50,7911,0.8108489799937496,0,582,0,291.83901380000043
+train_date.csv,train,date,1183747,1157,1156,0,0,0,True,4,52,7927,0.8224361792355898,0,582,0,287.5956816000007
+train_categorical.csv,train,categorical,1183747,2141,2140,0,0,0,True,4,34,242,0.9732944730730658,163,229186,0,698.0638362
+test_numeric.csv,test,numeric,1183748,969,968,0,0,0,True,4,50,7819,0.8108906157628981,0,583,0,178.58577510000032
+test_date.csv,test,date,1183748,1157,1156,0,0,0,True,4,52,7836,0.8224865575055235,1,583,0,244.91083830000025
+test_categorical.csv,test,categorical,1183748,2141,2140,0,0,0,True,4,34,243,0.9733083159844043,44,229259,0,708.7891410999991

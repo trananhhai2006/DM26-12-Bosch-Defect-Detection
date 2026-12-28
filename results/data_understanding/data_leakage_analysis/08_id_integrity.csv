@@ -1,0 +1,2 @@
+﻿train_ids,test_ids,train_test_overlap,both_splits_unique,train_id_min,train_id_max,test_id_min,test_id_max,spearman_id_first_date,undated_rows,undated_defects,note
+1183747,1183748,0,True,4,2367495,1,2367494,0.0019715587254576293,582,2,Correlation is not proof of leakage

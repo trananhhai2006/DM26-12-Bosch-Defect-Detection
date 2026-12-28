@@ -1,0 +1,38 @@
+{
+  "method": "R3meta",
+  "split": "W2",
+  "train": 96719,
+  "test": 115020,
+  "protocol": "RETROSPECTIVE",
+  "checkpoint": "R3meta_W2.ubj",
+  "model_sha": "c9c8d67ac91826d91391daad3a2bfa092e1e1732b8c2a571e4e8cb7023f9577c",
+  "rounds": 3,
+  "params": {
+    "eta": 0.1,
+    "max_depth": 3,
+    "subsample": 0.95,
+    "colsample_bytree": 0.8,
+    "seed": 44,
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "nthread": 2,
+    "tree_method": "hist"
+  },
+  "width": 6,
+  "features": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "max_end": 67843,
+  "inner_cut": 63899,
+  "inner_train": 73415,
+  "inner_check": 19354,
+  "meta_cut": 0.2,
+  "meta_history_mcc": 0.2623688738289162,
+  "seconds": 1.3971954000007827,
+  "pred_sha": "26074160686f99e0d4f9a203dacabeac88c32214e04f27caad691f5325cbc5ba"
+}

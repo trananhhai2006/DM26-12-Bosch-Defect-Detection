@@ -1,0 +1,8 @@
+﻿block,kind,features,scope,default_candidate
+coverage_numeric,engineered,63,RETROSPECTIVE_ONLY,True
+numeric_stats,engineered,48,RETROSPECTIVE_ONLY,True
+numeric_base,raw_numeric,908,RETROSPECTIVE_ONLY,True
+coverage_categorical,engineered,63,RETROSPECTIVE_ONLY,True
+date_route,engineered,346,RETROSPECTIVE_ONLY,True
+route_frequency,engineered,3,RETROSPECTIVE_ONLY,True
+cross_interactions,engineered,43,RETROSPECTIVE_ONLY,True

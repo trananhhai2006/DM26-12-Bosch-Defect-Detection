@@ -1,0 +1,15 @@
+﻿check,status,details
+all_source_feature_keys_unique,PASS,
+all_fit_observed_counts_match_previous,PASS,
+fit_empty_has_no_raw_value_or_explicit_mask,PASS,
+constant_values_not_in_raw_value_list,PASS,
+constant_masks_not_in_explicit_mask_list,PASS,
+date_kept_for_engineering_only,PASS,
+all_raw_sources_retained,PASS,
+duplicate_value_representatives_exact_and_retained,PASS,361
+every_variable_nondate_mask_has_retained_representative,PASS,
+no_duplicate_raw_values_within_station_modality,PASS,
+no_duplicate_explicit_masks_within_station_modality,PASS,
+all_eda_pairs_reviewed,PASS,
+all_input_fingerprints_unchanged,PASS,
+all_prerequisite_hashes_unchanged,PASS,

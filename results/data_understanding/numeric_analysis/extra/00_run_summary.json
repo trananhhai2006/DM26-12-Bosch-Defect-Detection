@@ -1,0 +1,28 @@
+{
+  "signature": {
+    "version": 2,
+    "source": [
+      "D:\\DM26-12-Bosch-V3\\data\\raw\\train_numeric.csv",
+      2139901506,
+      1470912090000000000
+    ],
+    "rate": 0.05,
+    "seed": 42
+  },
+  "rows": 1183747,
+  "defects": 6879,
+  "sample_rows": 66012,
+  "random_sample_rows": 59441,
+  "weighted_baseline_pct": 0.5782912540068044,
+  "elapsed_seconds": 213.98,
+  "notes": [
+    "Correlations use uniform random sample.",
+    "Spearman full matrix is screening only.",
+    "Top pairs have exact sample Spearman.",
+    "Risk estimates use sampling weights.",
+    "AP/AUC results are exploratory.",
+    "Date station flags are observation proxies.",
+    "Verify redundancy on full data before dropping.",
+    "Temporal direction is exploratory."
+  ]
+}

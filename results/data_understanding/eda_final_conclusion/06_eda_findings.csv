@@ -1,0 +1,46 @@
+﻿area,metric,value,unit,source,evidence_type,qualification
+Dataset,train_rows,1183747,count,Population cross-check,DESCRIPTIVE,
+Dataset,test_rows,1183748,count,Population cross-check,DESCRIPTIVE,
+Dataset,train_defects,6879,count,Population cross-check,DESCRIPTIVE,
+Dataset,baseline_pct,0.5811207969270461,%,Population cross-check,DESCRIPTIVE,
+Missing,train_numeric_missing,81.08489799937496,%,dataset_summary.csv,DESCRIPTIVE,
+Missing,train_date_missing,82.24361792355897,%,dataset_summary.csv,DESCRIPTIVE,
+Missing,train_categorical_missing,97.32944730730658,%,dataset_summary.csv,DESCRIPTIVE,
+Missing,test_numeric_missing,81.08906157628981,%,dataset_summary.csv,DESCRIPTIVE,
+Missing,test_date_missing,82.24865575055235,%,dataset_summary.csv,DESCRIPTIVE,
+Missing,test_categorical_missing,97.33083159844044,%,dataset_summary.csv,DESCRIPTIVE,
+Station,S32_Products,24543,count,station_analysis/03_station_summary.csv,DESCRIPTIVE,Date-observed station group; not proof of physical visit
+Station,S32_Defects,1106,count,station_analysis/03_station_summary.csv,DESCRIPTIVE,Date-observed station group; not proof of physical visit
+Station,S32_DefectRate,4.506376563582284,%,station_analysis/03_station_summary.csv,DESCRIPTIVE,Date-observed station group; not proof of physical visit
+Numeric,exact_duplicate_pairs_train,43,pairs,numeric review summary,DESCRIPTIVE,Train only; not independent duplicate groups; no automatic removal
+Numeric,pairs_verified,50,pairs,numeric review summary,DESCRIPTIVE,
+Categorical,features,2140,count,categorical summary,DESCRIPTIVE,Full-Train descriptive statistics; Test unknowns diagnostic
+Categorical,all_missing_train,163,count,categorical summary,DESCRIPTIVE,Full-Train descriptive statistics; Test unknowns diagnostic
+Categorical,one_value_train,1549,count,categorical summary,DESCRIPTIVE,Full-Train descriptive statistics; Test unknowns diagnostic
+Categorical,multiple_values_train,428,count,categorical summary,DESCRIPTIVE,Full-Train descriptive statistics; Test unknowns diagnostic
+Categorical,unseen_feature_category_pairs,737,count,categorical summary,DESCRIPTIVE,Full-Train descriptive statistics; Test unknowns diagnostic
+Date,date_features,1156,count,date summary,DESCRIPTIVE,Anonymous Date units
+Date,date_stations,52,count,date summary,DESCRIPTIVE,Anonymous Date units
+Date,train_no_finite_date,582,count,date summary,DESCRIPTIVE,Anonymous Date units
+Date,actual_time_bins,10,count,date summary,DESCRIPTIVE,Anonymous Date units
+Cross-Modality,singles,17,count,cross modality summary,EXPLORATORY,Prior full-Train EDA selected focus features
+Cross-Modality,pairs,94,count,cross modality summary,EXPLORATORY,Prior full-Train EDA selected focus features
+Cross-Modality,triples,24,count,cross modality summary,EXPLORATORY,Prior full-Train EDA selected focus features
+Cross-Modality,supported_dev_groups,1187,count,cross modality summary,EXPLORATORY,Prior full-Train EDA selected focus features
+Cross-Modality,early_baseline_pct,0.6247022020409263,%,cross modality summary,EXPLORATORY,Prior full-Train EDA selected focus features
+Cross-Modality,late_baseline_pct,0.4073801736014267,%,cross modality summary,EXPLORATORY,Prior full-Train EDA selected focus features
+Cross-Modality,best_pair_ap_gain,0.0019368953472353,AP difference,cross_pair,EXPLORATORY,L3_S32_F3850 + L3_S32_F3854; early-selected reference
+Cross-Modality,best_triple_ap_gain,0.0018948034425275,AP difference,cross_triple,EXPLORATORY,L3_S32_F3850 + L3_S32_F3854 + L3_S32_D3852_since_product_first; early-selected reference
+Leakage,model_runs,24,count,data leakage summary,DESCRIPTIVE,
+Leakage,early_products_crossing_cutoff,2479,count,data leakage summary,DESCRIPTIVE,
+Leakage,crossing_defects,16,count,data leakage summary,DESCRIPTIVE,
+Leakage,purged_early_rows,944052,count,data leakage summary,DESCRIPTIVE,
+Leakage,undated_rows,582,count,data leakage summary,DESCRIPTIVE,
+Leakage,undated_defects,2,count,data leakage summary,DESCRIPTIVE,
+Leakage,train_test_id_overlap,0,count,data leakage summary,DESCRIPTIVE,
+Leakage,id_first_date_spearman,0.0019715587254576293,correlation,data leakage summary,EXPLORATORY,
+Leakage,semantic_leakage_confirmation,NOT_DETERMINED,status,data leakage summary,UNRESOLVED,Anonymized features cannot prove operational availability
+Ablation,full_focus_AP,0.0147177101898603,AP,05_model_split_ablation.csv,EXPLORATORY,Same late validation cohort; fixed diagnostic model
+Ablation,without_S32_AP,0.0040623159959674,AP,05_model_split_ablation.csv,EXPLORATORY,Same late validation cohort; fixed diagnostic model
+Ablation,S32_only_AP,0.0162117698845872,AP,05_model_split_ablation.csv,EXPLORATORY,Same late validation cohort; fixed diagnostic model
+Ablation,missing_only_AP,0.0070818036202795,AP,05_model_split_ablation.csv,EXPLORATORY,Same late validation cohort; fixed diagnostic model

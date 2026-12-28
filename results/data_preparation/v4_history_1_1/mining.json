@@ -1,0 +1,298 @@
+{
+  "warmup": 2276,
+  "edges": 788,
+  "dictionary": {
+    "graph__1edges_0": {
+      "path": "S29>S30",
+      "support": 837
+    },
+    "graph__1edges_1": {
+      "path": "S33+S34>S36+S37",
+      "support": 485
+    },
+    "graph__1edges_2": {
+      "path": "S29+S30>S33+S34",
+      "support": 437
+    },
+    "graph__1edges_3": {
+      "path": "S0+S1>S3",
+      "support": 302
+    },
+    "graph__1edges_4": {
+      "path": "S30>S33+S34",
+      "support": 287
+    },
+    "graph__1edges_5": {
+      "path": "S33+S34>S35+S37",
+      "support": 284
+    },
+    "graph__1edges_6": {
+      "path": "S0+S1>S2",
+      "support": 267
+    },
+    "graph__1edges_7": {
+      "path": "S29+S30>S33",
+      "support": 263
+    },
+    "graph__1edges_8": {
+      "path": "S33+S34+S35>S37",
+      "support": 204
+    },
+    "graph__1edges_9": {
+      "path": "S12+S13>S14",
+      "support": 152
+    },
+    "graph__1edges_10": {
+      "path": "S33>S34+S36+S37",
+      "support": 151
+    },
+    "graph__1edges_11": {
+      "path": "S30>S33+S34+S35+S37",
+      "support": 140
+    },
+    "sequence__2edges_0": {
+      "path": "S29>S30>S33+S34",
+      "support": 285
+    },
+    "sequence__2edges_1": {
+      "path": "S29+S30>S33+S34>S36+S37",
+      "support": 236
+    },
+    "sequence__2edges_2": {
+      "path": "S30>S33+S34>S36+S37",
+      "support": 178
+    },
+    "sequence__2edges_3": {
+      "path": "S29+S30>S33+S34>S35+S37",
+      "support": 165
+    },
+    "sequence__2edges_4": {
+      "path": "S29>S30>S33+S34+S35+S37",
+      "support": 139
+    },
+    "sequence__2edges_5": {
+      "path": "S29>S30>S33+S34+S36+S37",
+      "support": 127
+    },
+    "sequence__2edges_6": {
+      "path": "S29>S30>S33",
+      "support": 123
+    },
+    "sequence__2edges_7": {
+      "path": "S29+S30>S33>S34+S36+S37",
+      "support": 87
+    },
+    "sequence__2edges_8": {
+      "path": "S29+S30>S33+S34+S35>S37",
+      "support": 85
+    },
+    "sequence__2edges_9": {
+      "path": "S29>S30>S33+S34+S35",
+      "support": 82
+    },
+    "sequence__2edges_10": {
+      "path": "S30>S33+S34+S35>S37",
+      "support": 81
+    },
+    "sequence__2edges_11": {
+      "path": "S29+S30>S33>S34+S35+S37",
+      "support": 79
+    },
+    "sequence__3edges_0": {
+      "path": "S29>S30>S33+S34>S36+S37",
+      "support": 177
+    },
+    "sequence__3edges_1": {
+      "path": "S29>S30>S33+S34+S35>S37",
+      "support": 81
+    },
+    "sequence__3edges_2": {
+      "path": "S29>S30>S33+S34>S35+S37",
+      "support": 72
+    },
+    "sequence__3edges_3": {
+      "path": "S29>S30>S33+S34+S36>S37",
+      "support": 51
+    },
+    "sequence__3edges_4": {
+      "path": "S29+S30>S33>S34>S36+S37",
+      "support": 44
+    },
+    "sequence__3edges_5": {
+      "path": "S29>S30>S33>S34+S36+S37",
+      "support": 43
+    },
+    "sequence__3edges_6": {
+      "path": "S29>S30>S33>S34+S35+S37",
+      "support": 36
+    },
+    "sequence__3edges_7": {
+      "path": "S29>S30+S31>S33+S34>S36+S37",
+      "support": 35
+    },
+    "sequence__3edges_8": {
+      "path": "S29>S30>S33>S34",
+      "support": 32
+    },
+    "sequence__3edges_9": {
+      "path": "S29>S30>S33+S34>S36",
+      "support": 27
+    },
+    "sequence__3edges_10": {
+      "path": "S30>S33+S34>S36>S37",
+      "support": 27
+    },
+    "sequence__3edges_11": {
+      "path": "S5>S7+S8+S10>S29>S30",
+      "support": 25
+    }
+  },
+  "groups": {
+    "anomaly": [
+      "anomaly__L3_S29_F3407",
+      "anomaly__L3_S33_F3859",
+      "anomaly__L3_S33_F3865",
+      "anomaly__L3_S38_F3956",
+      "anomaly__L3_S33_F3857",
+      "anomaly__L3_S33_F3855",
+      "anomaly__L3_S33_F3873",
+      "anomaly__L3_S30_F3544"
+    ],
+    "categorical": [
+      "categorical__freq_L1_S24_F675",
+      "categorical__freq_L1_S24_F703",
+      "categorical__freq_L1_S24_F705",
+      "categorical__freq_L1_S25_F1852",
+      "categorical__freq_L1_S25_F1853",
+      "categorical__freq_L1_S25_F1856",
+      "categorical__freq_L3_S29_F3317",
+      "categorical__freq_L3_S29_F3320",
+      "categorical__freq_L3_S29_F3323",
+      "categorical__freq_L3_S30_F3495",
+      "categorical__freq_L3_S30_F3497",
+      "categorical__freq_L3_S30_F3498",
+      "categorical__freq_L3_S38_F3954",
+      "categorical__freq_L3_S38_F3955",
+      "categorical__freq_L3_S38_F3958"
+    ],
+    "cross": [
+      "cross__density_24",
+      "cross__delay_24",
+      "cross__density_25",
+      "cross__delay_25",
+      "cross__density_29",
+      "cross__delay_29",
+      "cross__density_30",
+      "cross__delay_30",
+      "cross__density_33",
+      "cross__delay_33",
+      "cross__density_38",
+      "cross__delay_38"
+    ],
+    "graph": [
+      "graph__central_mean",
+      "graph__central_max",
+      "graph__1edges_unseen",
+      "graph__1edges_support",
+      "graph__1edges_min",
+      "graph__1edges_0",
+      "graph__1edges_1",
+      "graph__1edges_2",
+      "graph__1edges_3",
+      "graph__1edges_4",
+      "graph__1edges_5",
+      "graph__1edges_6",
+      "graph__1edges_7",
+      "graph__1edges_8",
+      "graph__1edges_9",
+      "graph__1edges_10",
+      "graph__1edges_11"
+    ],
+    "missing": [
+      "missing__num_24",
+      "missing__cat_24",
+      "missing__num_25",
+      "missing__cat_25",
+      "missing__num_29",
+      "missing__cat_29",
+      "missing__num_30",
+      "missing__cat_30",
+      "missing__num_33",
+      "missing__cat_33",
+      "missing__num_38",
+      "missing__cat_38"
+    ],
+    "numeric": [
+      "numeric__max_abs",
+      "numeric__mean_abs",
+      "numeric__extreme"
+    ],
+    "route": [
+      "route__parallel",
+      "route__ends33",
+      "route__late_count"
+    ],
+    "sensor": [
+      "sensor__L3_S29_F3407_x_L3_S33_F3859",
+      "sensor__L3_S29_F3407_diff_L3_S33_F3859",
+      "sensor__L3_S33_F3859_x_L3_S33_F3865",
+      "sensor__L3_S33_F3859_diff_L3_S33_F3865",
+      "sensor__L3_S33_F3865_x_L3_S38_F3956",
+      "sensor__L3_S33_F3865_diff_L3_S38_F3956",
+      "sensor__L3_S38_F3956_x_L3_S33_F3857",
+      "sensor__L3_S38_F3956_diff_L3_S33_F3857",
+      "sensor__L3_S33_F3857_x_L3_S33_F3855",
+      "sensor__L3_S33_F3857_diff_L3_S33_F3855",
+      "sensor__L3_S33_F3855_x_L3_S33_F3873",
+      "sensor__L3_S33_F3855_diff_L3_S33_F3873",
+      "sensor__L3_S33_F3873_x_L3_S30_F3544",
+      "sensor__L3_S33_F3873_diff_L3_S30_F3544"
+    ],
+    "sequence": [
+      "sequence__2edges_unseen",
+      "sequence__2edges_support",
+      "sequence__2edges_min",
+      "sequence__2edges_0",
+      "sequence__2edges_1",
+      "sequence__2edges_2",
+      "sequence__2edges_3",
+      "sequence__2edges_4",
+      "sequence__2edges_5",
+      "sequence__2edges_6",
+      "sequence__2edges_7",
+      "sequence__2edges_8",
+      "sequence__2edges_9",
+      "sequence__2edges_10",
+      "sequence__2edges_11",
+      "sequence__3edges_unseen",
+      "sequence__3edges_support",
+      "sequence__3edges_min",
+      "sequence__3edges_0",
+      "sequence__3edges_1",
+      "sequence__3edges_2",
+      "sequence__3edges_3",
+      "sequence__3edges_4",
+      "sequence__3edges_5",
+      "sequence__3edges_6",
+      "sequence__3edges_7",
+      "sequence__3edges_8",
+      "sequence__3edges_9",
+      "sequence__3edges_10",
+      "sequence__3edges_11"
+    ],
+    "station": [
+      "station__delay_24_25",
+      "station__pair_24_25",
+      "station__delay_24_29",
+      "station__pair_24_29",
+      "station__delay_29_30",
+      "station__pair_29_30",
+      "station__delay_30_33",
+      "station__pair_30_33",
+      "station__delay_33_38",
+      "station__pair_33_38",
+      "station__delay_29_33",
+      "station__pair_29_33"
+    ]
+  }
+}

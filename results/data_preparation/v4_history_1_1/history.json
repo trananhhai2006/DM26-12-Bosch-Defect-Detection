@@ -1,0 +1,44 @@
+{
+  "sensors": [
+    "L3_S32_F3850",
+    "L1_S24_F1723",
+    "L1_S24_F1604",
+    "L1_S24_F1844",
+    "L1_S24_F1846",
+    "L1_S24_F1632",
+    "L1_S24_F1695",
+    "L3_S29_F3407",
+    "L3_S30_F3704",
+    "L3_S33_F3859",
+    "L3_S33_F3865",
+    "L3_S38_F3956",
+    "L1_S25_F2116",
+    "L3_S33_F3857",
+    "L1_S24_F1842",
+    "L3_S33_F3855",
+    "L1_S24_F1516",
+    "L3_S33_F3873",
+    "L1_S24_F1575",
+    "L1_S24_F1609",
+    "L3_S30_F3544",
+    "L1_S24_F1565",
+    "L1_S24_F1578",
+    "L1_S24_F1850"
+  ],
+  "categorical": [
+    "L3_S32_F3854"
+  ],
+  "windows": [
+    0.1,
+    1,
+    5
+  ],
+  "sensor_windows": [
+    1,
+    5
+  ],
+  "min_history": 5,
+  "reference_rows": 924335,
+  "fit_invariant": true,
+  "availability": "recorded event time only, physical availability unverified"
+}

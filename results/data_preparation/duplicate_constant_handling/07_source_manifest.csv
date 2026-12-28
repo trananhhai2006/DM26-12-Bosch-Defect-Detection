@@ -1,0 +1,4 @@
+﻿modality,raw_source,fit_rows,all_train_rows_verified,feature_count,fit_observed_cells,train_mask_shards,raw_nonfit_values_used_for_statistics,response_read,test_values_read
+numeric,D:\DM26-12-Bosch-V3\data\raw\train_numeric.csv,690157,1183747,968,123084859,60,False,False,False
+categorical,D:\DM26-12-Bosch-V3\data\raw\train_categorical.csv,690157,1183747,2140,40646977,60,False,False,False
+date,D:\DM26-12-Bosch-V3\data\raw\train_date.csv,690157,1183747,1156,138603835,60,False,False,False

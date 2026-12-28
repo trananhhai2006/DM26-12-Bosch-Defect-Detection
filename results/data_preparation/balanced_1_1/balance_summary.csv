@@ -1,0 +1,4 @@
+split,original_rows,balanced_rows,good,defect,defect_rate
+fit,690157,10182,5091,5091,0.5
+validation,234178,1424,712,712,0.5
+holdout,236634,1928,964,964,0.5

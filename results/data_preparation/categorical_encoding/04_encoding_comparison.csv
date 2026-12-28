@@ -1,0 +1,6 @@
+﻿encoding,columns,nonzero_or_stored_per_row,estimated_uncompressed_bytes_per_row,mode,default,note
+Ordinal (nominal IDs),54,54,216,int32,True,Known IDs nominal; tree/linear models may impose arbitrary order
+Frequency,54,54,216,float32,False,Fit frequency incl. missing; unseen 0; equal frequencies collide
+One-hot (conceptual CSR),468,54,274,implicit from ordinal + offsets,False,"One active level per field, including reserved missing/unseen; CSR estimate int32 indices,uint8 data"
+Missing masks,135,135,17,packed bits,True,"One means missing; frozen representative per station, not a second full categorical copy"
+Target encoding (diagnostic),0,0,0,NOT_RUN,False,Purged forward Fit folds; full Fit map elsewhere; label availability not verified

@@ -1,0 +1,17 @@
+{
+    "products": 1183747,
+    "defects": 6879,
+    "baseline_pct": 0.581120796927046,
+    "stations": 52,
+    "stations_with_last_timestamp": 52,
+    "products_without_timestamp": 582,
+    "defects_without_timestamp": 2,
+    "unique_routes": 150468,
+    "unambiguous_transitions": 1313501,
+    "products_with_ties": 1182669,
+    "s32_products": 24543,
+    "prediction_cutoff_station": null,
+    "valid_cutoff_products": 0,
+    "missing_cutoff_products": 0,
+    "elapsed_seconds": 241.5562252999989
+}

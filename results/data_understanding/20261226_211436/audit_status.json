@@ -1,0 +1,37 @@
+{
+    "project": "DM26-12-Bosch-V3",
+    "status": "COMPLETED",
+    "train_products": 1183747,
+    "test_products": 1183748,
+    "total_features": 4264,
+    "train_test_overlap": 0,
+    "schema_check": {
+        "numeric": true,
+        "date": true,
+        "categorical": true
+    },
+    "feature_name_overlap": {
+        "train_numeric_date": 0,
+        "train_numeric_categorical": 0,
+        "train_date_categorical": 0,
+        "test_numeric_date": 0,
+        "test_numeric_categorical": 0,
+        "test_date_categorical": 0
+    },
+    "sample_submission_check": {
+        "rows": 1183748,
+        "duplicate_ids": 0,
+        "missing_test_ids": 0,
+        "extra_ids": 0
+    },
+    "execution_seconds": 2547.1340550999994,
+    "notes": [
+        "Không thay đổi dữ liệu gốc.",
+        "Không thực hiện tiền xử lý chính thức.",
+        "Không huấn luyện mô hình.",
+        "Phân vị Numeric/Date sử dụng mẫu khoảng 1%.",
+        "Cardinality được giới hạn ở 1024 giá trị.",
+        "Mẫu trạm là tập các trạm có phép đo quan sát, không phải tuyến vật lý đã được xác minh.",
+        "Response của sample_submission không phải nhãn thật."
+    ]
+}

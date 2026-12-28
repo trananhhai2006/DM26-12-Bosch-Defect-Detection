@@ -1,0 +1,7 @@
+﻿source,path,method,input_used,rows,features,size_bytes,mtime_ns
+train_numeric,D:\DM26-12-Bosch-V3\data\raw\train_numeric.csv,verified_cache_metadata,D:\DM26-12-Bosch-V3\results\data_understanding\categorical_analysis_extra\cache\labels.npz,1183747,968,2139901506,1470912090000000000
+train_categorical,D:\DM26-12-Bosch-V3\data\raw\train_categorical.csv,verified_cache_metadata,D:\DM26-12-Bosch-V3\results\data_understanding\categorical_analysis_extra\cache\train_selected.npz,1183747,2140,2678343036,1527442118000000000
+train_date,D:\DM26-12-Bosch-V3\data\raw\train_date.csv,verified_cache_metadata,D:\DM26-12-Bosch-V3\results\data_understanding\date_analysis\cache\train_date_aggregates.npz,1183747,1156,2893367134,1470913948000000000
+test_numeric,D:\DM26-12-Bosch-V3\data\raw\test_numeric.csv,verified_cache_metadata,D:\DM26-12-Bosch-V3\results\data_understanding\cross_modality_analysis\cache\test_numeric.npz,1183748,968,2137286201,1470912210000000000
+test_categorical,D:\DM26-12-Bosch-V3\data\raw\test_categorical.csv,verified_cache_metadata,D:\DM26-12-Bosch-V3\results\data_understanding\categorical_analysis_extra\cache\test_selected.npz,1183748,2140,2678272381,1527442030000000000
+test_date,D:\DM26-12-Bosch-V3\data\raw\test_date.csv,verified_cache_metadata,D:\DM26-12-Bosch-V3\results\data_understanding\date_analysis\cache\test_date_aggregates.npz,1183748,1156,2893227216,1470914410000000000

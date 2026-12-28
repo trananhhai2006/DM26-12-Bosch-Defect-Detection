@@ -1,0 +1,7 @@
+﻿source,modality,path,rows,features,read_raw_values,fit_rows,size_bytes,mtime_ns
+train,numeric,D:\DM26-12-Bosch-V3\data\raw\train_numeric.csv,1183747,968,True,690157,2139901506,1470912090000000000
+test,numeric,D:\DM26-12-Bosch-V3\data\raw\test_numeric.csv,1183748,968,True,0,2137286201,1470912210000000000
+train,categorical,D:\DM26-12-Bosch-V3\data\raw\train_categorical.csv,1183747,2140,True,690157,2678343036,1527442118000000000
+test,categorical,D:\DM26-12-Bosch-V3\data\raw\test_categorical.csv,1183748,2140,True,0,2678272381,1527442030000000000
+train,date,D:\DM26-12-Bosch-V3\data\raw\train_date.csv,1183747,1156,True,690157,2893367134,1470913948000000000
+test,date,D:\DM26-12-Bosch-V3\data\raw\test_date.csv,1183748,1156,True,0,2893227216,1470914410000000000

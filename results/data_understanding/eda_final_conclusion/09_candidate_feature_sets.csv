@@ -1,0 +1,6 @@
+﻿set_name,definition,purpose
+baseline_eligible,"All fit-eligible, as-of safe features; exclude Id and Response",General baseline
+without_S32,baseline_eligible excluding L3_S32 and S32-derived route indicators,Leakage sensitivity
+S32_only_diagnostic,S32 focus only; not approved for deployment,Ablation comparison
+presence_only,"As-of missing/presence indicators, not future final-route masks",Missingness baseline
+early_horizon,Features independently verified available before scoring point; no full-route aggregates,Early prediction

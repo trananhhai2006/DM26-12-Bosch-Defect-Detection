@@ -1,0 +1,4 @@
+﻿modality,features,fit_empty,constant_observed,near_constant_observed,variable,raw_value_candidates,explicit_mask_candidates,distinct_variable_masks,duplicate_variable_raw_excluded
+numeric,968,11,8,82,867,908,137,136,41
+categorical,2140,355,1411,0,374,54,135,135,320
+date,1156,13,4,0,1139,0,0,145,0

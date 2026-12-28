@@ -1,0 +1,114 @@
+{
+  "primary": "sum TP at global ceil 1% in W2 and W3, then outside TP, then mean AP",
+  "eligible": [
+    "Numeric",
+    "Categorical",
+    "Temporal",
+    "Global",
+    "OutsideGate",
+    "BestSingle",
+    "Soft",
+    "Weighted",
+    "Rank",
+    "Stack",
+    "Gated",
+    "CalSoft",
+    "StackCommonGate",
+    "StackPlusGlobal"
+  ],
+  "winner": "Stack",
+  "ranking": [
+    {
+      "model": "Stack",
+      "tp": 341,
+      "outside_tp": 17,
+      "ap": 0.08076549707094621
+    },
+    {
+      "model": "StackPlusGlobal",
+      "tp": 339,
+      "outside_tp": 15,
+      "ap": 0.08652210823162781
+    },
+    {
+      "model": "Global",
+      "tp": 339,
+      "outside_tp": 15,
+      "ap": 0.08488076554714606
+    },
+    {
+      "model": "OutsideGate",
+      "tp": 339,
+      "outside_tp": 15,
+      "ap": 0.0727451434132602
+    },
+    {
+      "model": "Gated",
+      "tp": 338,
+      "outside_tp": 14,
+      "ap": 0.08810529519392549
+    },
+    {
+      "model": "Weighted",
+      "tp": 338,
+      "outside_tp": 14,
+      "ap": 0.08411787753732113
+    },
+    {
+      "model": "Numeric",
+      "tp": 338,
+      "outside_tp": 14,
+      "ap": 0.0711390301189675
+    },
+    {
+      "model": "Soft",
+      "tp": 337,
+      "outside_tp": 13,
+      "ap": 0.08410630587530292
+    },
+    {
+      "model": "StackCommonGate",
+      "tp": 337,
+      "outside_tp": 13,
+      "ap": 0.0806783764990596
+    },
+    {
+      "model": "BestSingle",
+      "tp": 333,
+      "outside_tp": 12,
+      "ap": 0.08930067981553068
+    },
+    {
+      "model": "Temporal",
+      "tp": 333,
+      "outside_tp": 10,
+      "ap": 0.06985920167313879
+    },
+    {
+      "model": "CalSoft",
+      "tp": 332,
+      "outside_tp": 8,
+      "ap": 0.08312013738371617
+    },
+    {
+      "model": "Rank",
+      "tp": 331,
+      "outside_tp": 7,
+      "ap": 0.08290280475442892
+    },
+    {
+      "model": "Categorical",
+      "tp": 330,
+      "outside_tp": 9,
+      "ap": 0.0853558045395476
+    }
+  ],
+  "fe_both": [],
+  "stack_both": [
+    "Stack",
+    "StackCommonGate",
+    "StackPlusGlobal"
+  ],
+  "peer_both": false,
+  "tuning_performance_gate": false
+}

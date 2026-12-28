@@ -1,0 +1,12 @@
+{
+  "signals": 19976,
+  "candidate": 1812,
+  "outside": 935,
+  "pilot": 172,
+  "recovered": 38,
+  "masks": 272,
+  "literals": 3963,
+  "rare": 2760,
+  "new_levels": 579,
+  "new_cells": 8735
+}

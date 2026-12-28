@@ -1,0 +1,20 @@
+﻿check,status,details
+each_train_id_assigned_once,PASS,Train rows=1183747
+all_dated_or_undated_preserved,PASS,
+all_train_labels_accounted_for,PASS,Defects=6879
+train_test_disjoint,PASS,
+official_test_unlabeled,PASS,Test rows=1183748
+fit_ends_before_validation_boundary,PASS,last < 991.42
+validation_ends_before_holdout_boundary,PASS,last < 1356.56
+validation_first_in_own_period,PASS,
+holdout_first_at_or_after_boundary,PASS,
+fit_first_before_boundary,PASS,
+purged_fit_all_cross_boundary_or_margin,PASS,
+purged_validation_all_cross_boundary_or_margin,PASS,
+undated_train_separate,PASS,
+fit_class_support,PASS,"rows=690157, defects=5091, nondefects=685066; minimum per class=10"
+validation_class_support,PASS,"rows=234178, defects=712, nondefects=233466; minimum per class=10"
+holdout_class_support,PASS,"rows=236634, defects=964, nondefects=235670; minimum per class=10"
+fit_last_before_validation_first,PASS,991.41 < 991.42
+validation_last_before_holdout_first,PASS,1355.96 < 1356.56
+fit_last_before_holdout_first,PASS,991.41 < 1356.56

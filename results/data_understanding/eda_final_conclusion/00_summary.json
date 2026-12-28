@@ -1,0 +1,28 @@
+{
+  "status": "DONE",
+  "train_rows": 1183747,
+  "train_defects": 6879,
+  "test_rows": 1183748,
+  "baseline_pct": 0.5811207969270461,
+  "snapshot": "20261226_211436",
+  "stages_with_evidence": 10,
+  "stages_expected": 10,
+  "raw_features": 4264,
+  "feature_decision_rows": 4275,
+  "duplicate_candidate_pairs": 236,
+  "model_evidence_rows": 24,
+  "source_files_read": 36,
+  "source_files_missing": 0,
+  "source_files_invalid": 0,
+  "consistency_warnings": [],
+  "automatic_feature_removal": false,
+  "raw_data_read": false,
+  "models_trained": false,
+  "semantic_leakage_status": "NOT_DETERMINED",
+  "seconds": 0.94,
+  "notes": [
+    "EVIDENCE_PRESENT means required report files exist and match expected basic schemas, not scientific validation.",
+    "Full Train-derived masks, thresholds and duplicate candidates are advisory only; fit each transform on its own training partition.",
+    "Prediction horizon and label availability must be verified separately. No deployable pipeline was built."
+  ]
+}

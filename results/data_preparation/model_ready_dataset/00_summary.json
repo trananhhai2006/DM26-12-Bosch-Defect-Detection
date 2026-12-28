@@ -1,0 +1,120 @@
+{
+  "status": "DONE",
+  "stage": "model_ready_dataset",
+  "selected_trial": "top_400_ordinal",
+  "selected_encoding": "ordinal",
+  "selected_source_features": 400,
+  "model_columns": 400,
+  "native_categorical_columns": 5,
+  "split_rows": {
+    "fit": 690157,
+    "validation": 234178,
+    "holdout": 236634,
+    "test": 1183748
+  },
+  "split_defects": {
+    "fit": 5091,
+    "validation": 712,
+    "holdout": 964,
+    "test": null
+  },
+  "excluded_train_rows": {
+    "purged_fit": 19728,
+    "purged_validation": 2468,
+    "undated_train": 582
+  },
+  "excluded_train_rows_total": 22778,
+  "total_model_ready_rows": 2344717,
+  "verified_source_shards": 6172,
+  "parquet_bytes": 562753905,
+  "parquet_gib": 0.5241,
+  "parquet_roundtrip_verified": true,
+  "full_natural_fit": true,
+  "no_resampling": true,
+  "fit_transforms_refitted": false,
+  "models_trained": false,
+  "holdout_labels_exported": true,
+  "holdout_evaluated": false,
+  "official_test_labeled": false,
+  "semantic_leakage_status": "NOT_DETERMINED",
+  "prediction_horizon_verified": false,
+  "checks_passed": 29,
+  "checks_failed": 0,
+  "plots": [
+    "P01_model_ready_rows.png",
+    "P02_selected_families.png",
+    "P03_model_ready_numeric_nulls.png"
+  ],
+  "configuration": {
+    "version": 1,
+    "source_fingerprints": {
+      "train_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_numeric.csv",
+        2139901506,
+        1470912090000000000
+      ],
+      "train_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_categorical.csv",
+        2678343036,
+        1527442118000000000
+      ],
+      "train_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_date.csv",
+        2893367134,
+        1470913948000000000
+      ],
+      "test_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_numeric.csv",
+        2137286201,
+        1470912210000000000
+      ],
+      "test_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_categorical.csv",
+        2678272381,
+        1527442030000000000
+      ],
+      "test_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_date.csv",
+        2893227216,
+        1470914410000000000
+      ]
+    },
+    "upstream_file_hashes": {
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\data_splitting\\00_summary.json": "e694702dc0b1fb95d1775c6c4820d2cc549c832d9ece3f809695e840a4bf7ce8",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\missing_value_handling\\00_summary.json": "1e3792a2c921b6fb17419b682a44a2e95c6b828ea38daa2eff4f1525c0fb3f60",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\duplicate_constant_handling\\00_summary.json": "5044489c41c25aff8f1446c157fccc39b9c3109eed5643c2a6e05bb05f7566b6",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\data_splitting\\01_split_manifest.csv": "992f456359e31fbc62219f1e28455ac0b42bd2550d4e9a65f0fb59317ee5b77e",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\data_splitting\\ids\\fit.csv": "fc2974dce2e2b45c4ffa8da67b17d9ebcc7874416a66587efca8287f465cf640",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\duplicate_constant_handling\\01_feature_policy.csv": "b3e0bb418fa612f336d430381a6a9ba8555efcf062442156e45c25add3ca46fb",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\duplicate_constant_handling\\08_model_feature_lists.json": "b443861c212f604226938c44084bbe8abe1bd91d63b46131bb837630434e5e2b",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\missing_value_handling\\mask_schema.json": "b828daa2f3f9b39fb15fde0d3674236e55e554119d5e9eda436aaf33ab644adf",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\missing_value_handling\\08_mask_manifest.csv": "11c990f5f3d61cf4a850877ca59f95f50d66b5eb43d97ba4c9f008778e139fbb",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\data_splitting\\06_output_manifest.csv": "9f29ffc28c6bc9a12690ec63f5dfcbc383cc5f4b13086d7e50151a7c0c3f9930",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\missing_value_handling\\09_output_manifest.csv": "20899a85d7e0508e96f0dacc1133a507a806ab00573d872819b5af3ca20ae978",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\duplicate_constant_handling\\09_output_manifest.csv": "77bd4b30f623108bea14d0d60aeab62c071116da8bc2def0a79e8c9002a1d7b1",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\categorical_encoding\\00_summary.json": "8827122cf5843a328e03373553bd145e183d71b9618291471c581b43f910df14",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\categorical_encoding\\08_encoding_schema.json": "bdb083b640717d5014d711d13cf81567974d700aae67874a12ae90bd44258a3a",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\categorical_encoding\\07_encoded_shard_manifest.csv": "0fb8f818009f9021ab90c458e19230647ed526237aaaf55f9ad77ae1932fdfb3",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\categorical_encoding\\02_fit_vocabulary.csv": "4da5f1ea04e1994a4a204cf935d1b39ecf6ccbb6c14f40d9420d4cce64cae8b8",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\categorical_encoding\\09_output_manifest.csv": "9a61989e929895cd7fde5eeee1759050ea4ff514ac845b6ab42429f5a4d3dfcb",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\missing_value_handling\\03_fit_missing_policy.csv": "00512ce496adcc6cd0fa373672153162780c3f032f5b429016ffeeb7d2817368",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_engineering\\00_summary.json": "96b510f336791da034d8902ddf74e5d376961bb02ab5bbf5d2f26742a139ec49",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_engineering\\08_feature_schema.json": "cb5d13c501b164f700ca17b8c781dc4ce1a20ded07780d698057fb8ef630d3c4",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_engineering\\07_block_manifest.csv": "6e9677be8177cf670bd45ac63d951546a3daab8bba85bb1a2b834eecf9f3ea4a",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_engineering\\05_engineered_feature_stats.csv": "4fc0aec63705ec5deb2cb3cdc5b2843961bb10536c88934e4be64214765cfd93",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_engineering\\01_feature_families.csv": "993d3ecf6bcccf922a1a69fc24b23d5a25ae12c092e5a3b7d632e7bde7965ede",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_engineering\\09_output_manifest.csv": "ad494f6f72ee8b1389624e80211ca89497f39f315827b111decafe261ad293f2",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_selection\\00_summary.json": "991209144775de7ffffadeebfae130043627a55a6c87eaa5ade34a4701557c27",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_selection\\07_selected_configuration.json": "660dd26f9ba0436e68de0c2ee81bb145986f7e173188d5e53fabf026bcfa7c56",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_selection\\06_selected_features.csv": "b766e0f4a1be4a87d89048aafbd018025053d5fe83275ae676dd598cf6ca686f",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_selection\\04_feature_set_comparison.csv": "2b0083144bb87adeeba8ee9ee4d6f541edcef5747926e372ef4f99de85d100a4",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_selection\\12_trial_feature_lists.json": "17e3e0061385701182b73c770735af8b85348bef7e4649c41f68c08800e44a65",
+      "D:\\DM26-12-Bosch-V3\\results\\data_preparation\\feature_selection\\09_output_manifest.csv": "6ff55a8b4262938dd568716bffc2cc9f448cafd31ebe66c4c09f2f6efae5879f"
+    },
+    "row_group_rows": 10000,
+    "compression": "zstd",
+    "tables_only": false
+  },
+  "output_manifest_sha256": "a8f7a08b44101ab518bbcd732dc1347e3f73dd95caa836f30697d47ad27ba5b6",
+  "seconds": 365.88
+}

@@ -1,0 +1,23 @@
+﻿feature,modality,availability_status,s32_priority,action,notes
+L1_S24_F1695,numeric,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1604,numeric,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1723,numeric,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F867,numeric,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F839,numeric,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L3_S32_F3850,numeric,UNVERIFIED_EVENT_MAPPING,True,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L3_S32_F3854,categorical,UNVERIFIED_EVENT_MAPPING,True,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L3_S32_F3851,categorical,UNVERIFIED_EVENT_MAPPING,True,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1530,categorical,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1510,categorical,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1525,categorical,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1537,categorical,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L1_S24_F1585,categorical,UNVERIFIED_EVENT_MAPPING,False,VERIFY_WITH_PROCESS_METADATA,Anonymous feature; station prefix is not a proof of timing. Missing-at-end may reveal later routing or inspection.
+L3_S32_D3852_since_product_first,date,D3852_EVENT_TIME_PROXY,True,VERIFY_WITH_PROCESS_METADATA,"Relative to earliest observed product Date. Use only if the event is recorded by the prediction cutoff; absence must be as-of, not final missingness."
+L1_S24_D1674_since_station_first,date,REQUIRES_STATION_EVENT_TIMING,False,VERIFY_WITH_PROCESS_METADATA,Depends on D1674 and station first recorded event; cannot verify availability at horizon from the relative delay alone.
+L1_S24_max_event_gap,date,FULL_STATION_AGGREGATE,False,VERIFY_WITH_PROCESS_METADATA,Computed using all station Date events; not available as-is for earlier prediction.
+L1_S25_max_event_gap,date,FULL_STATION_AGGREGATE,False,VERIFY_WITH_PROCESS_METADATA,Computed using all station Date events; not available as-is for earlier prediction.
+Id,control,IDENTIFIER_PROXY,False,DO_NOT_AUTO_DEPLOY,Use as join key; predictive dependency requires investigation.
+product_first,control,EARLIEST_RECORDED_TIMESTAMP,False,DO_NOT_AUTO_DEPLOY,No physical-production start confirmation. Check as-of availability.
+product_last,control,FUTURE_FULL_ROUTE_AGGREGATE,False,DO_NOT_AUTO_DEPLOY,Not available before last recorded event.
+product_total_span,control,FUTURE_FULL_ROUTE_AGGREGATE,False,DO_NOT_AUTO_DEPLOY,Uses last and first recorded events; not available as-is before route completion.
+target_encoding,control,LABEL_DEPENDENT_TRANSFORM,False,DO_NOT_AUTO_DEPLOY,Fit only on training folds; chronological folds for temporal prediction; validation/test labels never used.

@@ -1,0 +1,15 @@
+{
+  "signature": {
+    "version": 2,
+    "source": [
+      "D:\\DM26-12-Bosch-V3\\data\\raw\\train_numeric.csv",
+      2139901506,
+      1470912090000000000
+    ],
+    "rate": 0.05,
+    "seed": 42
+  },
+  "rows": 1183747,
+  "defects": 6879,
+  "sample_rows": 66012
+}

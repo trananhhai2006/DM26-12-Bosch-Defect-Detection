@@ -1,0 +1,92 @@
+{
+  "status": "DONE",
+  "train_rows": 1183747,
+  "train_defects": 6879,
+  "test_rows": 1183748,
+  "baseline_pct": 0.581120796927046,
+  "early_rows": 946531,
+  "late_rows": 236634,
+  "excluded_undated": 582,
+  "early_defects": 5913,
+  "late_defects": 964,
+  "early_baseline_pct": 0.6247022020409263,
+  "late_baseline_pct": 0.4073801736014267,
+  "chronological_cutoff": 1356.56,
+  "numeric_features": [
+    "L1_S24_F1695",
+    "L1_S24_F1604",
+    "L1_S24_F1723",
+    "L1_S24_F867",
+    "L1_S24_F839",
+    "L3_S32_F3850"
+  ],
+  "categorical_features": [
+    "L3_S32_F3854",
+    "L3_S32_F3851",
+    "L1_S24_F1530",
+    "L1_S24_F1510",
+    "L1_S24_F1525",
+    "L1_S24_F1537",
+    "L1_S24_F1585"
+  ],
+  "date_features": [
+    "L3_S32_D3852_since_product_first",
+    "L1_S24_D1674_since_station_first",
+    "L1_S24_max_event_gap",
+    "L1_S25_max_event_gap"
+  ],
+  "skipped_features": [],
+  "singles": 17,
+  "pairs": 94,
+  "triples": 24,
+  "supported_dev_groups": 1187,
+  "presence_definitions": [
+    {
+      "station": "L1_S24",
+      "numeric_features": [
+        "L1_S24_F1695",
+        "L1_S24_F1604",
+        "L1_S24_F1723",
+        "L1_S24_F867",
+        "L1_S24_F839"
+      ],
+      "categorical_features": [
+        "L1_S24_F1530",
+        "L1_S24_F1510",
+        "L1_S24_F1525",
+        "L1_S24_F1537",
+        "L1_S24_F1585"
+      ],
+      "date_columns_train": 288,
+      "date_columns_test": 288
+    },
+    {
+      "station": "L3_S32",
+      "numeric_features": [
+        "L3_S32_F3850"
+      ],
+      "categorical_features": [
+        "L3_S32_F3854",
+        "L3_S32_F3851"
+      ],
+      "date_columns_train": 1,
+      "date_columns_test": 1
+    }
+  ],
+  "min_support": 100,
+  "min_defects": 10,
+  "smoothing_alpha": 50.0,
+  "min_cat_count": 20,
+  "max_cat_levels": 30,
+  "tables_only": false,
+  "seconds": 301.07,
+  "notes": [
+    "Prior full-Train EDA selected the focus features: late Train audit is exploratory, not independent validation.",
+    "Risk tables, numeric quantiles, category retention and comparison references use early Train only.",
+    "Test has no labels; JS includes missing and uses early-fitted bins. Rare and novel categories share a fallback bin.",
+    "Presence measures selected N/C columns and all Date columns per station, not verified physical visits.",
+    "Event gaps use ordered observed timestamps within a station, not confirmed waiting time.",
+    "Full-product and station summaries may only be available after processing; check prediction horizon and leakage next.",
+    "No automatic feature removal or deployable model fitted."
+  ]
+}

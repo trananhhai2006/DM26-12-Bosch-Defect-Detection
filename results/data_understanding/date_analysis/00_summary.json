@@ -1,0 +1,63 @@
+{
+  "status": "DONE",
+  "train_rows": 1183747,
+  "train_defects": 6879,
+  "test_rows": 1183748,
+  "train_only": false,
+  "date_features": 1156,
+  "date_stations": 52,
+  "actual_time_bins": 10,
+  "min_support": 100,
+  "min_defects": 10,
+  "train_no_finite_date": 582,
+  "test_no_finite_date": 583,
+  "test_first_before_train_min": 0,
+  "test_first_after_train_max": 0,
+  "feature_mode_rows": 2312,
+  "supported_high_risk_bins": 5586,
+  "csv_count": 10,
+  "plot_count": 11,
+  "tables": [
+    "01_date_quality.csv",
+    "02_relative_date_statistics.csv",
+    "03_relative_date_risk_bins.csv",
+    "04_temporal_auc.csv",
+    "05_intra_station_gap_statistics.csv",
+    "06_intra_station_gap_risk.csv",
+    "07_product_max_intra_station_gap_risk.csv",
+    "08_relative_date_drift.csv",
+    "09_time_bin_reference.csv",
+    "10_high_risk_temporal_review.csv"
+  ],
+  "plots": [
+    "01_product_relative_mi.png",
+    "02_station_relative_mi.png",
+    "03_missing_given_station.png",
+    "04_observed_drift.png",
+    "05_relative_date_risk.png",
+    "06_station_positive_gap.png",
+    "07_station_gap_risk.png",
+    "08_product_max_gap_risk.png",
+    "09_station_gap_drift.png",
+    "10_temporal_auc.png",
+    "11_high_risk_temporal.png"
+  ],
+  "existing_flow_tables_not_recomputed": [
+    "station_analysis\\04_station_duration_statistics.csv",
+    "station_analysis\\flow_extra\\14_transition_gap_statistics.csv",
+    "station_production_flow\\17_transition_gap_summary.csv",
+    "line_analysis\\extra_total_duration_statistics.csv"
+  ],
+  "seconds": 500.12,
+  "notes": [
+    "Exact chunked counts after rounding delay-bin boundaries to eight decimal places; histogram AUC is binned, not continuous-value AUC.",
+    "Delay thresholds use anonymous Date units, not assumed seconds/hours.",
+    "Missing is separate from zero. Infinite values treated as unavailable.",
+    "Within-station gaps are successive recorded event differences, not proven waiting times.",
+    "Train chronological quantile cuts reused on Test; duplicate cuts may reduce bin count.",
+    "Fixed AUC direction chosen on all Train: descriptive, not out-of-time validation.",
+    "Grey in heatmaps means unsupported or unavailable. Wilson CI descriptive.",
+    "Test has no labels; no model fit or feature selection based on Test.",
+    "Full-route features require a prediction-time availability and leakage audit."
+  ]
+}

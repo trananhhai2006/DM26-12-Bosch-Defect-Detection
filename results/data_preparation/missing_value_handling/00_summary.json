@@ -1,0 +1,163 @@
+{
+  "status": "DONE",
+  "stage": "missing_value_handling",
+  "raw_features": 4264,
+  "fit_rows": 690157,
+  "validation_rows": 234178,
+  "holdout_rows": 236634,
+  "test_rows": 1183748,
+  "all_source_rows": 2367495,
+  "features_by_modality": {
+    "numeric": 968,
+    "categorical": 2140,
+    "date": 1156
+  },
+  "split_missing": {
+    "fit": {
+      "rows": 690157,
+      "missing_pct": 89.72636109763437,
+      "modality_missing_pct": {
+        "numeric": 81.57610805096844,
+        "categorical": 97.24788497602991,
+        "date": 82.62721217843553
+      }
+    },
+    "validation": {
+      "rows": 234178,
+      "missing_pct": 88.61856190213513,
+      "modality_missing_pct": {
+        "numeric": 79.64383189053972,
+        "categorical": 96.9294848243484,
+        "date": 80.74846120809353
+      }
+    },
+    "holdout": {
+      "rows": 236634,
+      "missing_pct": 90.14584904283197,
+      "modality_missing_pct": {
+        "numeric": 81.26432146809415,
+        "categorical": 98.1044825405281,
+        "date": 82.84986548511267
+      }
+    },
+    "purged_fit": {
+      "rows": 19728,
+      "missing_pct": 87.03366725553836,
+      "modality_missing_pct": {
+        "numeric": 78.40489646799783,
+        "categorical": 95.37422023633566,
+        "date": 78.81901910971916
+      }
+    },
+    "purged_validation": {
+      "rows": 2468,
+      "missing_pct": 89.98893149385303,
+      "modality_missing_pct": {
+        "numeric": 80.21727701354193,
+        "categorical": 98.77677259576788,
+        "date": 81.9032754201881
+      }
+    },
+    "undated_train": {
+      "rows": 582,
+      "missing_pct": 100.0,
+      "modality_missing_pct": {
+        "numeric": 100.0,
+        "categorical": 100.0,
+        "date": 100.0
+      }
+    },
+    "test": {
+      "rows": 1183748,
+      "missing_pct": 89.5547929817424,
+      "modality_missing_pct": {
+        "numeric": 81.08906157628982,
+        "categorical": 97.33083159844043,
+        "date": 82.24865575055235
+      }
+    }
+  },
+  "fit_empty_features": 379,
+  "fit_empty_by_modality": {
+    "numeric": 11,
+    "categorical": 355,
+    "date": 13
+  },
+  "sparse_threshold_pct": 99.0,
+  "fit_sparse_features_including_empty": 2474,
+  "fit_low_observed_nonempty": 1204,
+  "numeric_means_available": 957,
+  "numeric_means_unavailable": 11,
+  "infinity_cells_normalized_as_missing_in_policy": 0,
+  "mask_shards": 360,
+  "mask_bytes": 89809568,
+  "masks_written": true,
+  "source_files_scanned": 6,
+  "checks_passed": 20,
+  "checks_failed": 0,
+  "raw_files_modified": false,
+  "automatic_feature_removal": false,
+  "numeric_mean_imputation_applied_to_saved_matrix": false,
+  "date_imputation_applied": false,
+  "categorical_encoding_applied": false,
+  "labels_used_for_fit_policy": false,
+  "test_used_to_fit": false,
+  "configuration": {
+    "version": 1,
+    "source_fingerprints": {
+      "train_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_numeric.csv",
+        2139901506,
+        1470912090000000000
+      ],
+      "train_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_categorical.csv",
+        2678343036,
+        1527442118000000000
+      ],
+      "train_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_date.csv",
+        2893367134,
+        1470913948000000000
+      ],
+      "test_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_numeric.csv",
+        2137286201,
+        1470912210000000000
+      ],
+      "test_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_categorical.csv",
+        2678272381,
+        1527442030000000000
+      ],
+      "test_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_date.csv",
+        2893227216,
+        1470914410000000000
+      ]
+    },
+    "split_summary_sha256": "e694702dc0b1fb95d1775c6c4820d2cc549c832d9ece3f809695e840a4bf7ce8",
+    "split_output_manifest_sha256": "9f29ffc28c6bc9a12690ec63f5dfcbc383cc5f4b13086d7e50151a7c0c3f9930",
+    "split_assignment_sha256": "992f456359e31fbc62219f1e28455ac0b42bd2550d4e9a65f0fb59317ee5b77e",
+    "sparse_threshold_pct": 99.0,
+    "min_observed": 100,
+    "masks_enabled": true,
+    "shard_rows": 20000,
+    "tables_only": false
+  },
+  "plots": [
+    "P01_missing_by_split.png",
+    "P02_fit_missing_distribution.png",
+    "P03_all_missing_products.png"
+  ],
+  "seconds": 1713.55,
+  "notes": [
+    "No complete transformed feature matrix is materialized in this step; masks and frozen policy are the artifacts.",
+    "Cache EDA feature encodings are not reused; raw CSVs scanned in chunks.",
+    "Mean is optional for numeric-only models; native NaN is the primary policy.",
+    "Purged/undated and official Test rows are audited and masked but not used to learn parameters.",
+    "The mask is retrospective; for early prediction build it from available events only.",
+    "Holdout/Test missing-rate diagnostics are not used for automatic feature selection."
+  ],
+  "output_manifest_sha256": "20899a85d7e0508e96f0dacc1133a507a806ab00573d872819b5af3ca20ae978"
+}

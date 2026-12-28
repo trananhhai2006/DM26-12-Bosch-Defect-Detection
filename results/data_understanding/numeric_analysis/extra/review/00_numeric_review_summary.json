@@ -1,0 +1,28 @@
+{
+  "correlation_sample": {
+    "features": 968,
+    "all_pairs": 468028,
+    "valid_pearson_pairs": 161639,
+    "undefined_pairs": 306389,
+    "support_below_100": 291288,
+    "abs_pearson_ge_095": 425,
+    "sample_redundancy_candidates": 319
+  },
+  "verification": {
+    "full_rows": 1183747,
+    "full_defects": 6879,
+    "pairs_verified": 50,
+    "exact_duplicate_pairs_train": 43,
+    "risk_features_verified": 8,
+    "bins_verified": 67
+  },
+  "seconds": 77.2,
+  "notes": [
+    "No features removed.",
+    "Confirmed duplicates apply to labeled train only.",
+    "Sample-selected bins are descriptive.",
+    "Temporal ranking is exploratory.",
+    "Wilson intervals assume independent observations.",
+    "No correction for selection."
+  ]
+}

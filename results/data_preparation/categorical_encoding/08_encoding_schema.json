@@ -1,0 +1,883 @@
+{
+  "format_version": 1,
+  "scope": "retrospective_categorical_block_not_deployment_ready",
+  "ordinal_features": [
+    "L0_S1_F31",
+    "L0_S2_F35",
+    "L0_S4_F108",
+    "L0_S9_F154",
+    "L0_S9_F159",
+    "L0_S9_F169",
+    "L0_S10_F218",
+    "L0_S10_F223",
+    "L0_S10_F233",
+    "L0_S14_F361",
+    "L0_S16_F425",
+    "L0_S21_F471",
+    "L0_S21_F476",
+    "L0_S21_F486",
+    "L0_S22_F545",
+    "L0_S22_F550",
+    "L0_S22_F555",
+    "L0_S22_F560",
+    "L1_S24_F675",
+    "L1_S24_F705",
+    "L1_S24_F710",
+    "L1_S24_F820",
+    "L1_S24_F1114",
+    "L1_S24_F1137",
+    "L1_S24_F1140",
+    "L1_S24_F1188",
+    "L1_S24_F1279",
+    "L1_S24_F1510",
+    "L1_S24_F1525",
+    "L1_S24_F1530",
+    "L1_S24_F1585",
+    "L1_S24_F1767",
+    "L1_S25_F1852",
+    "L1_S25_F1904",
+    "L1_S25_F1982",
+    "L1_S25_F2060",
+    "L1_S25_F2100",
+    "L1_S25_F2229",
+    "L1_S25_F2253",
+    "L1_S25_F2331",
+    "L1_S25_F2496",
+    "L1_S25_F2598",
+    "L1_S25_F2779",
+    "L1_S25_F2803",
+    "L2_S26_F3099",
+    "L2_S27_F3192",
+    "L2_S28_F3285",
+    "L3_S30_F3508",
+    "L3_S30_F3568",
+    "L3_S32_F3854",
+    "L3_S35_F3902",
+    "L3_S43_F4064",
+    "L3_S43_F4084",
+    "L3_S49_F4220"
+  ],
+  "frequency_features": [
+    "freq__L0_S1_F31",
+    "freq__L0_S2_F35",
+    "freq__L0_S4_F108",
+    "freq__L0_S9_F154",
+    "freq__L0_S9_F159",
+    "freq__L0_S9_F169",
+    "freq__L0_S10_F218",
+    "freq__L0_S10_F223",
+    "freq__L0_S10_F233",
+    "freq__L0_S14_F361",
+    "freq__L0_S16_F425",
+    "freq__L0_S21_F471",
+    "freq__L0_S21_F476",
+    "freq__L0_S21_F486",
+    "freq__L0_S22_F545",
+    "freq__L0_S22_F550",
+    "freq__L0_S22_F555",
+    "freq__L0_S22_F560",
+    "freq__L1_S24_F675",
+    "freq__L1_S24_F705",
+    "freq__L1_S24_F710",
+    "freq__L1_S24_F820",
+    "freq__L1_S24_F1114",
+    "freq__L1_S24_F1137",
+    "freq__L1_S24_F1140",
+    "freq__L1_S24_F1188",
+    "freq__L1_S24_F1279",
+    "freq__L1_S24_F1510",
+    "freq__L1_S24_F1525",
+    "freq__L1_S24_F1530",
+    "freq__L1_S24_F1585",
+    "freq__L1_S24_F1767",
+    "freq__L1_S25_F1852",
+    "freq__L1_S25_F1904",
+    "freq__L1_S25_F1982",
+    "freq__L1_S25_F2060",
+    "freq__L1_S25_F2100",
+    "freq__L1_S25_F2229",
+    "freq__L1_S25_F2253",
+    "freq__L1_S25_F2331",
+    "freq__L1_S25_F2496",
+    "freq__L1_S25_F2598",
+    "freq__L1_S25_F2779",
+    "freq__L1_S25_F2803",
+    "freq__L2_S26_F3099",
+    "freq__L2_S27_F3192",
+    "freq__L2_S28_F3285",
+    "freq__L3_S30_F3508",
+    "freq__L3_S30_F3568",
+    "freq__L3_S32_F3854",
+    "freq__L3_S35_F3902",
+    "freq__L3_S43_F4064",
+    "freq__L3_S43_F4084",
+    "freq__L3_S49_F4220"
+  ],
+  "mask_features": [
+    {
+      "modality": "categorical",
+      "feature": "L0_S1_F25",
+      "output_name": "mask__categorical__L0_S1_F25"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S1_F29",
+      "output_name": "mask__categorical__L0_S1_F29"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S2_F33",
+      "output_name": "mask__categorical__L0_S2_F33"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S4_F105",
+      "output_name": "mask__categorical__L0_S4_F105"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S4_F107",
+      "output_name": "mask__categorical__L0_S4_F107"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S4_F110",
+      "output_name": "mask__categorical__L0_S4_F110"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S4_F112",
+      "output_name": "mask__categorical__L0_S4_F112"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S6_F119",
+      "output_name": "mask__categorical__L0_S6_F119"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S9_F151",
+      "output_name": "mask__categorical__L0_S9_F151"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S9_F153",
+      "output_name": "mask__categorical__L0_S9_F153"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S9_F156",
+      "output_name": "mask__categorical__L0_S9_F156"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S9_F158",
+      "output_name": "mask__categorical__L0_S9_F158"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S9_F166",
+      "output_name": "mask__categorical__L0_S9_F166"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S10_F215",
+      "output_name": "mask__categorical__L0_S10_F215"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S10_F217",
+      "output_name": "mask__categorical__L0_S10_F217"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S10_F220",
+      "output_name": "mask__categorical__L0_S10_F220"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S10_F222",
+      "output_name": "mask__categorical__L0_S10_F222"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S10_F230",
+      "output_name": "mask__categorical__L0_S10_F230"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S11_F279",
+      "output_name": "mask__categorical__L0_S11_F279"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S14_F359",
+      "output_name": "mask__categorical__L0_S14_F359"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S15_F396",
+      "output_name": "mask__categorical__L0_S15_F396"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S16_F422",
+      "output_name": "mask__categorical__L0_S16_F422"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S16_F424",
+      "output_name": "mask__categorical__L0_S16_F424"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S21_F468",
+      "output_name": "mask__categorical__L0_S21_F468"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S21_F470",
+      "output_name": "mask__categorical__L0_S21_F470"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S21_F473",
+      "output_name": "mask__categorical__L0_S21_F473"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S21_F475",
+      "output_name": "mask__categorical__L0_S21_F475"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S21_F483",
+      "output_name": "mask__categorical__L0_S21_F483"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S22_F542",
+      "output_name": "mask__categorical__L0_S22_F542"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S22_F544",
+      "output_name": "mask__categorical__L0_S22_F544"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S22_F545",
+      "output_name": "mask__categorical__L0_S22_F545"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S22_F547",
+      "output_name": "mask__categorical__L0_S22_F547"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S22_F549",
+      "output_name": "mask__categorical__L0_S22_F549"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L0_S22_F557",
+      "output_name": "mask__categorical__L0_S22_F557"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F675",
+      "output_name": "mask__categorical__L1_S24_F675"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F695",
+      "output_name": "mask__categorical__L1_S24_F695"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F696",
+      "output_name": "mask__categorical__L1_S24_F696"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F698",
+      "output_name": "mask__categorical__L1_S24_F698"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F703",
+      "output_name": "mask__categorical__L1_S24_F703"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F773",
+      "output_name": "mask__categorical__L1_S24_F773"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F817",
+      "output_name": "mask__categorical__L1_S24_F817"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F819",
+      "output_name": "mask__categorical__L1_S24_F819"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F910",
+      "output_name": "mask__categorical__L1_S24_F910"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1017",
+      "output_name": "mask__categorical__L1_S24_F1017"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1061",
+      "output_name": "mask__categorical__L1_S24_F1061"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1064",
+      "output_name": "mask__categorical__L1_S24_F1064"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1114",
+      "output_name": "mask__categorical__L1_S24_F1114"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1115",
+      "output_name": "mask__categorical__L1_S24_F1115"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1136",
+      "output_name": "mask__categorical__L1_S24_F1136"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1156",
+      "output_name": "mask__categorical__L1_S24_F1156"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1162",
+      "output_name": "mask__categorical__L1_S24_F1162"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1185",
+      "output_name": "mask__categorical__L1_S24_F1185"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1187",
+      "output_name": "mask__categorical__L1_S24_F1187"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1276",
+      "output_name": "mask__categorical__L1_S24_F1276"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1278",
+      "output_name": "mask__categorical__L1_S24_F1278"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1367",
+      "output_name": "mask__categorical__L1_S24_F1367"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1412",
+      "output_name": "mask__categorical__L1_S24_F1412"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1456",
+      "output_name": "mask__categorical__L1_S24_F1456"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1459",
+      "output_name": "mask__categorical__L1_S24_F1459"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1510",
+      "output_name": "mask__categorical__L1_S24_F1510"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1521",
+      "output_name": "mask__categorical__L1_S24_F1521"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1523",
+      "output_name": "mask__categorical__L1_S24_F1523"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1537",
+      "output_name": "mask__categorical__L1_S24_F1537"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1559",
+      "output_name": "mask__categorical__L1_S24_F1559"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1577",
+      "output_name": "mask__categorical__L1_S24_F1577"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1582",
+      "output_name": "mask__categorical__L1_S24_F1582"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1584",
+      "output_name": "mask__categorical__L1_S24_F1584"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1675",
+      "output_name": "mask__categorical__L1_S24_F1675"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1764",
+      "output_name": "mask__categorical__L1_S24_F1764"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1769",
+      "output_name": "mask__categorical__L1_S24_F1769"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S24_F1827",
+      "output_name": "mask__categorical__L1_S24_F1827"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1852",
+      "output_name": "mask__categorical__L1_S25_F1852"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1882",
+      "output_name": "mask__categorical__L1_S25_F1882"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1897",
+      "output_name": "mask__categorical__L1_S25_F1897"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1901",
+      "output_name": "mask__categorical__L1_S25_F1901"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1903",
+      "output_name": "mask__categorical__L1_S25_F1903"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1979",
+      "output_name": "mask__categorical__L1_S25_F1979"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F1981",
+      "output_name": "mask__categorical__L1_S25_F1981"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2057",
+      "output_name": "mask__categorical__L1_S25_F2057"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2059",
+      "output_name": "mask__categorical__L1_S25_F2059"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2097",
+      "output_name": "mask__categorical__L1_S25_F2097"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2099",
+      "output_name": "mask__categorical__L1_S25_F2099"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2137",
+      "output_name": "mask__categorical__L1_S25_F2137"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2141",
+      "output_name": "mask__categorical__L1_S25_F2141"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2229",
+      "output_name": "mask__categorical__L1_S25_F2229"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2250",
+      "output_name": "mask__categorical__L1_S25_F2250"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2252",
+      "output_name": "mask__categorical__L1_S25_F2252"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2328",
+      "output_name": "mask__categorical__L1_S25_F2328"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2330",
+      "output_name": "mask__categorical__L1_S25_F2330"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2447",
+      "output_name": "mask__categorical__L1_S25_F2447"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2470",
+      "output_name": "mask__categorical__L1_S25_F2470"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2496",
+      "output_name": "mask__categorical__L1_S25_F2496"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2519",
+      "output_name": "mask__categorical__L1_S25_F2519"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2595",
+      "output_name": "mask__categorical__L1_S25_F2595"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2597",
+      "output_name": "mask__categorical__L1_S25_F2597"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2673",
+      "output_name": "mask__categorical__L1_S25_F2673"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2730",
+      "output_name": "mask__categorical__L1_S25_F2730"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2779",
+      "output_name": "mask__categorical__L1_S25_F2779"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2800",
+      "output_name": "mask__categorical__L1_S25_F2800"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2802",
+      "output_name": "mask__categorical__L1_S25_F2802"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2878",
+      "output_name": "mask__categorical__L1_S25_F2878"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2880",
+      "output_name": "mask__categorical__L1_S25_F2880"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F2958",
+      "output_name": "mask__categorical__L1_S25_F2958"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L1_S25_F3013",
+      "output_name": "mask__categorical__L1_S25_F3013"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L2_S26_F3038",
+      "output_name": "mask__categorical__L2_S26_F3038"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L2_S26_F3039",
+      "output_name": "mask__categorical__L2_S26_F3039"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L2_S27_F3131",
+      "output_name": "mask__categorical__L2_S27_F3131"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L2_S27_F3132",
+      "output_name": "mask__categorical__L2_S27_F3132"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L2_S28_F3224",
+      "output_name": "mask__categorical__L2_S28_F3224"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L2_S28_F3225",
+      "output_name": "mask__categorical__L2_S28_F3225"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S29_F3317",
+      "output_name": "mask__categorical__L3_S29_F3317"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S29_F3475",
+      "output_name": "mask__categorical__L3_S29_F3475"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S30_F3495",
+      "output_name": "mask__categorical__L3_S30_F3495"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S30_F3505",
+      "output_name": "mask__categorical__L3_S30_F3505"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S30_F3565",
+      "output_name": "mask__categorical__L3_S30_F3565"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S31_F3835",
+      "output_name": "mask__categorical__L3_S31_F3835"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S32_F3851",
+      "output_name": "mask__categorical__L3_S32_F3851"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S32_F3853",
+      "output_name": "mask__categorical__L3_S32_F3853"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S35_F3885",
+      "output_name": "mask__categorical__L3_S35_F3885"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S35_F3899",
+      "output_name": "mask__categorical__L3_S35_F3899"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S36_F3927",
+      "output_name": "mask__categorical__L3_S36_F3927"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S38_F3954",
+      "output_name": "mask__categorical__L3_S38_F3954"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S39_F3965",
+      "output_name": "mask__categorical__L3_S39_F3965"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S42_F4028",
+      "output_name": "mask__categorical__L3_S42_F4028"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S42_F4030",
+      "output_name": "mask__categorical__L3_S42_F4030"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S42_F4031",
+      "output_name": "mask__categorical__L3_S42_F4031"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S42_F4044",
+      "output_name": "mask__categorical__L3_S42_F4044"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S43_F4061",
+      "output_name": "mask__categorical__L3_S43_F4061"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S43_F4063",
+      "output_name": "mask__categorical__L3_S43_F4063"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S43_F4081",
+      "output_name": "mask__categorical__L3_S43_F4081"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S44_F4102",
+      "output_name": "mask__categorical__L3_S44_F4102"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S46_F4134",
+      "output_name": "mask__categorical__L3_S46_F4134"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S47_F4141",
+      "output_name": "mask__categorical__L3_S47_F4141"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S49_F4207",
+      "output_name": "mask__categorical__L3_S49_F4207"
+    },
+    {
+      "modality": "categorical",
+      "feature": "L3_S49_F4217",
+      "output_name": "mask__categorical__L3_S49_F4217"
+    }
+  ],
+  "onehot_offsets": [
+    0,
+    4,
+    12,
+    16,
+    33,
+    47,
+    62,
+    86,
+    105,
+    125,
+    130,
+    134,
+    149,
+    159,
+    170,
+    182,
+    190,
+    201,
+    210,
+    217,
+    224,
+    231,
+    235,
+    242,
+    249,
+    256,
+    262,
+    266,
+    273,
+    280,
+    287,
+    299,
+    303,
+    313,
+    326,
+    336,
+    341,
+    345,
+    354,
+    361,
+    366,
+    374,
+    378,
+    388,
+    395,
+    399,
+    403,
+    407,
+    411,
+    415,
+    445,
+    451,
+    458,
+    464,
+    468
+  ],
+  "onehot_columns": 468,
+  "onehot_representation": "ordinal + per-feature offset; expand with one_hot_csr",
+  "reserved_codes": {
+    "missing": 0,
+    "unseen": 1
+  },
+  "mask_bitorder": "little",
+  "mask_one_means": "missing",
+  "vocabulary_file": "02_fit_vocabulary.csv",
+  "shards_manifest": "07_encoded_shard_manifest.csv",
+  "shard_fields": {
+    "ids": "int64 N",
+    "ordinal": "int32 N x K",
+    "frequency": "float32 N x K",
+    "missing_bits": "uint8 N x ceil(M/8)"
+  },
+  "default_candidate_representation": "ordinal + selected missing indicators; compare alternatives on validation",
+  "active_splits": [
+    "fit",
+    "validation",
+    "holdout",
+    "test"
+  ],
+  "excluded_splits": [
+    "purged_fit",
+    "purged_validation",
+    "undated_train"
+  ],
+  "encoding_alternatives_not_concatenated": true,
+  "fit_only": true,
+  "target_encoding_diagnostic_only": false,
+  "semantic_leakage_status": "NOT_DETERMINED",
+  "label_availability_verified": false
+}

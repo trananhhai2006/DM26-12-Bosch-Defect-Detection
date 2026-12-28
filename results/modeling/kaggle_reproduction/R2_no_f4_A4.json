@@ -1,0 +1,30 @@
+{
+  "method": "R2_no_f4",
+  "split": "A4",
+  "train": 517618,
+  "test": 172539,
+  "protocol": "RETROSPECTIVE",
+  "features": [
+    "index_prev",
+    "index_next",
+    "station_prev",
+    "start_time"
+  ],
+  "width": 4,
+  "checkpoint": "R2_no_f4_A4.ubj",
+  "model_sha": "79422dc67caae9a46b411c26acc63624f49be6dc4ee25dc393dabc2b3bdf59db",
+  "params": {
+    "seed": 0,
+    "colsample_bytree": 0.7,
+    "subsample": 0.7,
+    "eta": 0.1,
+    "max_depth": 4,
+    "min_child_weight": 2,
+    "eval_metric": "auc",
+    "base_score": 0.007376095885382657,
+    "num_parallel_tree": 1
+  },
+  "rounds": 10,
+  "seconds": 2.066885000000184,
+  "pred_sha": "c836dae872f495fd93094626607e2aeb344392bf2291fc553749ed5f950fdf98"
+}

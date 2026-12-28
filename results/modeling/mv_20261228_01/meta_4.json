@@ -1,0 +1,328 @@
+{
+  "best_single": "Global",
+  "ensembles": {
+    "Soft": {
+      "type": "blend",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal"
+      ],
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "Weighted": {
+      "type": "blend",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal"
+      ],
+      "weights": [
+        0.33403508771929824,
+        0.33403508771929824,
+        0.3319298245614035
+      ]
+    },
+    "Stack": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal"
+      ],
+      "coef": [
+        0.5807452492094456,
+        0.1705309029731306,
+        0.5505762066924722
+      ],
+      "intercept": -0.47592844530808315,
+      "oof_rows": 345087,
+      "oof_defects": 2834
+    },
+    "StackPlusGlobal": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal",
+        "Global"
+      ],
+      "coef": [
+        0.33984777713383074,
+        0.02281685653037887,
+        0.2068757810546626,
+        0.7278711240714008
+      ],
+      "intercept": -0.47936009670276375,
+      "oof_rows": 345087,
+      "oof_defects": 2834
+    },
+    "StackCommonGate": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal",
+        "OutsideGate"
+      ],
+      "coef": [
+        0.4049335813190278,
+        0.1605502295368773,
+        0.3783720263388373,
+        0.35047204354406253
+      ],
+      "intercept": -0.5012397121547969,
+      "oof_rows": 345087,
+      "oof_defects": 2834
+    },
+    "Gated_A": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal"
+      ],
+      "coef": [
+        0.08973086585635033,
+        1.4801387960786891,
+        -0.12406287817439572
+      ],
+      "intercept": -0.4292472486329694,
+      "oof_rows": 5898,
+      "oof_defects": 486
+    },
+    "Gated_B": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal",
+        "Outside"
+      ],
+      "coef": [
+        0.5292912587892656,
+        -0.16272688358506993,
+        0.5161559634867157,
+        0.49007934258041225
+      ],
+      "intercept": -0.1648908415572785,
+      "oof_rows": 339189,
+      "oof_defects": 2348
+    },
+    "Gated": {
+      "type": "gate",
+      "present": "Gated_A",
+      "absent": "Gated_B"
+    },
+    "Drop_Numeric_A": {
+      "type": "stack",
+      "members": [
+        "Categorical",
+        "Temporal"
+      ],
+      "coef": [
+        1.4949273202304376,
+        -0.05860455886601354
+      ],
+      "intercept": -0.4392876948673927,
+      "oof_rows": 5898,
+      "oof_defects": 486
+    },
+    "Drop_Numeric_B": {
+      "type": "stack",
+      "members": [
+        "Categorical",
+        "Temporal",
+        "Outside"
+      ],
+      "coef": [
+        -0.08193949417720434,
+        0.7282472907207771,
+        0.7008459460555555
+      ],
+      "intercept": -0.2588374037875765,
+      "oof_rows": 339189,
+      "oof_defects": 2348
+    },
+    "Drop_Numeric": {
+      "type": "gate",
+      "present": "Drop_Numeric_A",
+      "absent": "Drop_Numeric_B"
+    },
+    "Drop_Categorical_A": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Temporal"
+      ],
+      "coef": [
+        0.7593674645910726,
+        0.552873392352241
+      ],
+      "intercept": -0.5288291226879795,
+      "oof_rows": 5898,
+      "oof_defects": 486
+    },
+    "Drop_Categorical_B": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Temporal",
+        "Outside"
+      ],
+      "coef": [
+        0.4617757824357937,
+        0.4659827871734298,
+        0.4625933893915859
+      ],
+      "intercept": -0.13308824148587106,
+      "oof_rows": 339189,
+      "oof_defects": 2348
+    },
+    "Drop_Categorical": {
+      "type": "gate",
+      "present": "Drop_Categorical_A",
+      "absent": "Drop_Categorical_B"
+    },
+    "Drop_Temporal_A": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical"
+      ],
+      "coef": [
+        -0.0078304146521414,
+        1.4524231567831294
+      ],
+      "intercept": -0.43011925444670446,
+      "oof_rows": 5898,
+      "oof_defects": 486
+    },
+    "Drop_Temporal_B": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Outside"
+      ],
+      "coef": [
+        0.7554598630187622,
+        -0.1196172596907189,
+        0.7110731482245894
+      ],
+      "intercept": -0.280737645416782,
+      "oof_rows": 339189,
+      "oof_defects": 2348
+    },
+    "Drop_Temporal": {
+      "type": "gate",
+      "present": "Drop_Temporal_A",
+      "absent": "Drop_Temporal_B"
+    },
+    "Drop_Outside_A": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal"
+      ],
+      "coef": [
+        0.08973086585635033,
+        1.4801387960786891,
+        -0.12406287817439572
+      ],
+      "intercept": -0.4292472486329694,
+      "oof_rows": 5898,
+      "oof_defects": 486
+    },
+    "Drop_Outside_B": {
+      "type": "stack",
+      "members": [
+        "Numeric",
+        "Categorical",
+        "Temporal"
+      ],
+      "coef": [
+        0.736806517223473,
+        -0.12357337515365038,
+        0.7384881074364881
+      ],
+      "intercept": -0.24249012049371718,
+      "oof_rows": 339189,
+      "oof_defects": 2348
+    },
+    "Drop_Outside": {
+      "type": "gate",
+      "present": "Drop_Outside_A",
+      "absent": "Drop_Outside_B"
+    },
+    "CalSoft_A": {
+      "type": "stack",
+      "members": [
+        "Soft"
+      ],
+      "coef": [
+        1.4937357743149786
+      ],
+      "intercept": -0.4013530658198513,
+      "oof_rows": 5898,
+      "oof_defects": 486
+    },
+    "CalSoft_B": {
+      "type": "stack",
+      "members": [
+        "Soft"
+      ],
+      "coef": [
+        -0.00027765767743988257
+      ],
+      "intercept": -4.966221651689283,
+      "oof_rows": 339189,
+      "oof_defects": 2348
+    },
+    "CalSoft": {
+      "type": "gate",
+      "present": "CalSoft_A",
+      "absent": "CalSoft_B"
+    },
+    "CalGated_A": {
+      "type": "stack",
+      "members": [
+        "Gated"
+      ],
+      "coef": [
+        1.0037836800378575
+      ],
+      "intercept": 0.08358335100311416,
+      "oof_rows": 3916,
+      "oof_defects": 342
+    },
+    "CalGated_B": {
+      "type": "stack",
+      "members": [
+        "Gated"
+      ],
+      "coef": [
+        0.14046210135336623
+      ],
+      "intercept": -4.161677683059728,
+      "oof_rows": 226139,
+      "oof_defects": 1730
+    },
+    "CalGated": {
+      "type": "gate",
+      "present": "CalGated_A",
+      "absent": "CalGated_B"
+    }
+  },
+  "cut": 99142,
+  "max_end": 99141,
+  "n": 345087,
+  "train_seconds": 6.785157100000106,
+  "inference_seconds": 1.2537343999993027,
+  "peak_mib": 903.8203125
+}

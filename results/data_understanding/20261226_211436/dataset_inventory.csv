@@ -1,0 +1,8 @@
+﻿file,size_gib,total_columns,features,has_id,has_response
+train_numeric.csv,1.9929385799914598,970,968,True,True
+train_date.csv,2.6946581285446882,1157,1156,True,False
+train_categorical.csv,2.4944013319909573,2141,2140,True,False
+test_numeric.csv,1.9905028874054551,969,968,True,False
+test_date.csv,2.694527819752693,1157,1156,True,False
+test_categorical.csv,2.494335529394448,2141,2140,True,False
+sample_submission.csv,0.0105067677795887,2,0,True,True

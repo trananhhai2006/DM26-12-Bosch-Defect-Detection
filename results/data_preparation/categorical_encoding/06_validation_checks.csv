@@ -1,0 +1,13 @@
+﻿check,status,details
+all_seven_partition_counts_match,PASS,
+fit_vocab_counts_match_second_scan,PASS,
+all_split_level_counts_match,PASS,
+fit_has_no_unseen,PASS,
+fit_mask_counts_match_previous,PASS,
+onehot_dimension_consistency,PASS,
+active_shards_only,PASS,
+all_active_rows_exported,PASS,
+encoded_shard_names_unique,PASS,
+output_shard_integrity,PASS,
+target_encoding_opt_in_only,PASS,
+raw_and_upstream_fingerprints_unchanged,PASS,

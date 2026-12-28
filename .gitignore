@@ -1,0 +1,25 @@
+@'
+
+# Raw dataset
+/data/
+*.parquet
+*.npy
+*.npz
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Temporary files
+*.bak
+*.tmp
+*.log
+.env
+'@ | Add-Content -Encoding utf8 .gitignore
+# Large intermediate results
+flow_per_product.csv
+line_per_product.csv
+*.zst

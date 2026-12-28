@@ -1,0 +1,23 @@
+{
+  "files": {
+    "active.parquet": "efcf875ba2236db780c2715adbb059b2ef7a82125cdbd10ae32d8e9adf91f37f",
+    "categorical.parquet": "057e54d25ec7ad0985da7a0723bf85a2562242b2203ce1cb7d83876b07ffa55b",
+    "date.parquet": "19a357f2e8a401d7242577aab260c079961cdbfa62e6b1b9df9e94d9265065df",
+    "date_route.parquet": "5850802fbc9dee8491c0150fa62de03d07f8d911e3dc8e085b1b5eebb79a974e",
+    "fit_ranking.csv": "f5855a6528e3d226c6329b15dddf6cb2143e3ca2cae086854bafcd03282f3ce9",
+    "history.json": "d4aa9066d8cae168a3df2dad9baec53c954681456ead53dc5225a7d245a6505c",
+    "history_fit-only.parquet": "32181f8725bf3cefdef3f88597f2e3497f3759795c9094dea9833f4ddb6e4a26",
+    "history_online.parquet": "b2418a0e08a5109da0c8cf36d8cfc7c1d0452d7f7b0703bd607ad36d28af011e",
+    "history_quality.csv": "9f57a30d06dc3c2a40faaab0f61c1e427c4ed68fc745be34d896d59d1bff5c49",
+    "inventory.parquet": "ae57b6cab1aa69f1e2390150a8e35fa655568948fed56f69b2655ba9efca6b2a",
+    "inventory_values.parquet": "c77faffbc31f36da0b4d02687375eceaa2be69dce1ad1b60b6ea08fc758d5cf5",
+    "membership.parquet": "d5d9c8ed9b621730b372abf0da7e4771fb8bbfd63c9adac09e7de660aeb53b5f",
+    "mining.json": "2bc6087cc3583f14c26635fb5a3a8a072acf22fa6ae1e6247bb312438780f06a",
+    "mining.parquet": "c94d68630947df572d02c82fbe289fcfbbcfd4000e36ce673feebe5efd8606c1",
+    "numeric.parquet": "7d4f603b3dc08e0614445aa7e787266a4c956a733a85761d8620baa5d933c693",
+    "prior160.parquet": "24236e2756975d36bf4be25efa03646d30772d3366ad10f705f4b5be1ab7b994",
+    "ranking.json": "b5fa8eb2da42606deecbcc70bb766c718b13f2f205186c80d302f1059d0441af",
+    "source.json": "ff99cc322480b0702daa430a153cd8d3413423c4ba4f8fc15617916b914df3fe",
+    "top400.parquet": "8b48f3480f6bfbdafe7f9a38438c41c91b8ef223bdc471df6c946574184776b6"
+  }
+}

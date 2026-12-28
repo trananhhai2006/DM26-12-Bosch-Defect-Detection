@@ -1,0 +1,4 @@
+﻿protocol,train_rows,validation_rows,train_defects,validation_defects,train_rate_pct,validation_rate_pct,cutoff,train_first_max,train_last_max,validation_first_min,train_crossing_cutoff,train_removed_crossing,train_removed_defects,train_validation_id_overlap
+random,946531,236634,5502,1375,0.581280486323216,0.5810661189854375,,1716.54,1718.48,0.01,0,0,0,0
+temporal,946531,236634,5913,964,0.6247022020409263,0.4073801736014267,1356.56,1356.54,1611.49,1356.56,2479,0,0,0
+temporal_purged,944052,236634,5897,964,0.6246477948248613,0.4073801736014267,1356.56,1346.29,1355.96,1356.56,0,2479,16,0

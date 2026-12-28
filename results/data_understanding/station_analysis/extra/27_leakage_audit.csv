@@ -1,0 +1,7 @@
+﻿feature,status,requirement
+S32 observed,UNVERIFIED,Confirm available before prediction cutoff
+station_count,UNVERIFIED,Count only stations observed before cutoff
+station_pattern,UNVERIFIED,Build only from pre-cutoff station flags
+pattern_risk,UNVERIFIED,Fit on past training labels only; chronological out-of-fold encoding
+station timestamps,UNVERIFIED,Exclude measurements recorded after cutoff
+Response,UNVERIFIED,Target only; never an input feature

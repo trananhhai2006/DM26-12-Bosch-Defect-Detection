@@ -1,0 +1,100 @@
+{
+  "status": "DONE",
+  "stage": "duplicate_constant_handling",
+  "fit_rows": 690157,
+  "raw_features": 4264,
+  "features_by_modality": {
+    "numeric": 968,
+    "categorical": 2140,
+    "date": 1156
+  },
+  "fit_empty_features": 379,
+  "constant_observed_features": 1423,
+  "near_constant_observed_features": 82,
+  "variable_observed_features": 2380,
+  "near_constant_threshold_pct": 99.0,
+  "exact_value_duplicate_groups": 301,
+  "exact_value_duplicate_members": 2912,
+  "distinct_mask_groups": 237,
+  "distinct_variable_mask_groups": 236,
+  "constant_observed_with_variable_mask": 1423,
+  "duplicate_variable_raw_excluded": 361,
+  "raw_value_candidates": 962,
+  "numeric_raw_candidates": 908,
+  "categorical_raw_candidates": 54,
+  "explicit_mask_candidates": 272,
+  "date_sources_preserved": 1156,
+  "eda_pairs_reviewed": 236,
+  "eda_pair_relationships": {
+    "EXACT_FIT_NONEMPTY": 220,
+    "SAME_MASK_DIFFERENT_VALUES": 16
+  },
+  "raw_train_csvs_scanned": 3,
+  "train_mask_shards_verified": 180,
+  "checks_passed": 14,
+  "checks_failed": 0,
+  "raw_files_modified": false,
+  "raw_columns_deleted": false,
+  "test_values_read": false,
+  "labels_used": false,
+  "model_trained": false,
+  "configuration": {
+    "version": 1,
+    "source_fingerprints": {
+      "train_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_numeric.csv",
+        2139901506,
+        1470912090000000000
+      ],
+      "train_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_categorical.csv",
+        2678343036,
+        1527442118000000000
+      ],
+      "train_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_date.csv",
+        2893367134,
+        1470913948000000000
+      ],
+      "test_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_numeric.csv",
+        2137286201,
+        1470912210000000000
+      ],
+      "test_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_categorical.csv",
+        2678272381,
+        1527442030000000000
+      ],
+      "test_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_date.csv",
+        2893227216,
+        1470914410000000000
+      ]
+    },
+    "split_summary_sha256": "e694702dc0b1fb95d1775c6c4820d2cc549c832d9ece3f809695e840a4bf7ce8",
+    "split_assignment_sha256": "992f456359e31fbc62219f1e28455ac0b42bd2550d4e9a65f0fb59317ee5b77e",
+    "fit_ids_sha256": "fc2974dce2e2b45c4ffa8da67b17d9ebcc7874416a66587efca8287f465cf640",
+    "missing_summary_sha256": "1e3792a2c921b6fb17419b682a44a2e95c6b828ea38daa2eff4f1525c0fb3f60",
+    "missing_output_manifest_sha256": "20899a85d7e0508e96f0dacc1133a507a806ab00573d872819b5af3ca20ae978",
+    "eda_summary_sha256": "33eb633db7e844f24c4c168f76d6dbca6d9afcb04d8695274b8b0ed1b8f1e30b",
+    "eda_candidates_sha256": "2309130ec14e314b3e5b10a7e85dcbf2eb7cb65ac88d19c516e4f45647c6cceb",
+    "near_constant_threshold_pct": 99.0,
+    "tables_only": false
+  },
+  "plots": [
+    "P01_fit_value_quality.png",
+    "P02_default_feature_policy.png"
+  ],
+  "seconds": 1040.62,
+  "notes": [
+    "All value and mask decisions learned on Fit only. Non-Fit Train rows are parsed but never used in statistics.",
+    "Near constant and sparsity do not automatically remove a variable feature.",
+    "Exact duplicate value grouping requires identical Fit observation masks and exact literal/numeric equality.",
+    "Representative compression is only within the same station and modality; source columns stay available.",
+    "Date retained for engineering, no default raw timestamps or retrospective individual Date masks.",
+    "No claim of deployment safety or of equality on future data; prediction-time availability remains unresolved.",
+    "Temporary compact observed arrays and mask index removed after completion. No feature matrix was materialized."
+  ],
+  "output_manifest_sha256": "77bd4b30f623108bea14d0d60aeab62c071116da8bc2def0a79e8c9002a1d7b1"
+}

@@ -1,0 +1,110 @@
+{
+  "status": "DONE",
+  "train_rows": 1183747,
+  "train_defects": 6879,
+  "test_rows": 1183748,
+  "raw_features": 4264,
+  "dated_train_rows": 1183165,
+  "fit_validation_cutoff": 991.42,
+  "validation_holdout_cutoff": 1356.56,
+  "purge_margin_date_units": 0.0,
+  "target_fractions_before_purge": {
+    "fit": 0.6,
+    "validation": 0.2,
+    "holdout": 0.2
+  },
+  "split_rows": {
+    "fit": 690157,
+    "validation": 234178,
+    "holdout": 236634,
+    "purged_fit": 19728,
+    "purged_validation": 2468,
+    "undated_train": 582,
+    "test": 1183748
+  },
+  "split_defects": {
+    "fit": 5091,
+    "validation": 712,
+    "holdout": 964,
+    "purged_fit": 94,
+    "purged_validation": 16,
+    "undated_train": 2,
+    "test": null
+  },
+  "split_defect_rate_pct": {
+    "fit": 0.737658242979496,
+    "validation": 0.304042224290924,
+    "holdout": 0.4073801736014267,
+    "purged_fit": 0.4764801297648013,
+    "purged_validation": 0.6482982171799028,
+    "undated_train": 0.3436426116838488,
+    "test": null
+  },
+  "checks_passed": 19,
+  "checks_failed": 0,
+  "cache_sources": 6,
+  "raw_csv_sources": 0,
+  "semantic_leakage_status": "NOT_DETERMINED",
+  "label_availability_verified": false,
+  "holdout_independent_untouched": false,
+  "official_test_used_to_fit": false,
+  "feature_transforms_fitted": false,
+  "resampling_applied": false,
+  "models_trained": false,
+  "configuration": {
+    "version": 1,
+    "fit_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "purge_margin": 0.0,
+    "min_defects": 10,
+    "tables_only": false,
+    "source_fingerprints": {
+      "train_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_numeric.csv",
+        2139901506,
+        1470912090000000000
+      ],
+      "train_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_categorical.csv",
+        2678343036,
+        1527442118000000000
+      ],
+      "train_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\train_date.csv",
+        2893367134,
+        1470913948000000000
+      ],
+      "test_numeric": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_numeric.csv",
+        2137286201,
+        1470912210000000000
+      ],
+      "test_categorical": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_categorical.csv",
+        2678272381,
+        1527442030000000000
+      ],
+      "test_date": [
+        "D:\\DM26-12-Bosch-V3\\data\\raw\\test_date.csv",
+        2893227216,
+        1470914410000000000
+      ]
+    },
+    "eda_summary_sha256": "33eb633db7e844f24c4c168f76d6dbca6d9afcb04d8695274b8b0ed1b8f1e30b"
+  },
+  "plots": [
+    "P01_split_prevalence.png",
+    "P02_split_sizes.png",
+    "P03_temporal_boundaries.png"
+  ],
+  "seconds": 12.5,
+  "notes": [
+    "Holdout is internal; prior full-Train EDA has already explored it.",
+    "Cache validation uses original source path, file size and nanosecond mtime, not full raw-content hashes.",
+    "Only raw Id/Response and per-row Date min/max are reused; prior encoded features are not loaded.",
+    "Purging uses last recorded Date as a proxy, not actual label availability.",
+    "Official Test has no labels and was not used for cutoffs.",
+    "Undated and purged rows remain in manifest; no automatic reassignment."
+  ],
+  "output_manifest_sha256": "9f29ffc28c6bc9a12690ec63f5dfcbc383cc5f4b13086d7e50151a7c0c3f9930"
+}

@@ -1,0 +1,5 @@
+﻿period,rows,share_pct,note
+before_fit_validation_boundary,708903,59.886310261981436,"Official Test only; descriptive, no labels, never sets split thresholds"
+validation_period,237508,20.064067690082688,"Official Test only; descriptive, no labels, never sets split thresholds"
+at_or_after_holdout_boundary,236754,20.000371700733602,"Official Test only; descriptive, no labels, never sets split thresholds"
+undated,583,0.04925034720227616,"Official Test only; descriptive, no labels, never sets split thresholds"

@@ -1,0 +1,11 @@
+﻿stage,name,status,evidence_keys,missing_keys
+1,Dataset Overview,EVIDENCE_PRESENT,dataset; class; train_dict; test_dict,
+2,Missing Analysis,EVIDENCE_PRESENT,missing_class; missing_rows; missing_numeric; missing_categorical; missing_date,
+3,Line Analysis,EVIDENCE_PRESENT,lines; line_routes,
+4,Station Analysis,EVIDENCE_PRESENT,stations; s32_groups,
+5,Production Flow Analysis,EVIDENCE_PRESENT,transitions; routes; ties,
+6,Numeric Analysis,EVIDENCE_PRESENT,numeric_rank; numeric_review; numeric_duplicates; numeric_bins,
+7,Categorical Analysis,EVIDENCE_PRESENT,cat_summary; cat_stats; cat_extra; cat_equiv; cat_risk,
+8,Date Analysis,EVIDENCE_PRESENT,date_summary; date_stats; date_risk,
+9,Cross-Modality Analysis,EVIDENCE_PRESENT,cross_summary; cross_single; cross_pair; cross_triple,
+10,Data Leakage Analysis,EVIDENCE_PRESENT,leak_summary; leak_models; leak_availability; leak_horizon,

@@ -1,0 +1,12 @@
+﻿feature,risk_status,reason,certified_safe
+has_S32,CONDITIONAL,Available after S32 has been observed,False
+has_S33 / has_S34,HIGH_RISK,Absence may only be known at end of production,False
+S32_without_S33_S34,HIGH_RISK,May encode downstream quality routing,False
+previous_S32,CONDITIONAL,"Available when S32 begins, subject to data latency",False
+next_S32,HIGH_RISK,Requires information after S32,False
+next_S32_END,HIGH_RISK,Requires knowing that no later group exists,False
+last_group,HIGH_RISK,Requires full observed production history,False
+station_count,HIGH_RISK,Full count is unknown during production,False
+P0432 / P2845,HIGH_RISK,Exact pattern requires full station coverage,False
+pattern_risk,TARGET_ENCODING_RISK,Must use chronological out-of-fold encoding,False
+transition_gap,CONDITIONAL,Both timestamps must be available at cutoff,False

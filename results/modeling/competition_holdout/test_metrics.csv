@@ -1,0 +1,2 @@
+model,n_features,n_test,threshold,precision,recall,f1,accuracy,balanced_accuracy,mcc,auc,ap,tn,fp,fn,tp,model_retrained,test_labels_used_for_features,retrospective,future_covariates_allowed,model_sha256,target_70_pass
+no_membership_top30,30,1928,0.5,0.9067484662576687,0.766597510373444,0.8308038223721191,0.8438796680497925,0.8438796680497925,0.696124857294364,0.8640153406449613,0.8848843703758369,888,76,225,739,False,False,True,True,16bbac80f9b56148ec1abc80f4b6e15d202b7d1a599951263c17a352c2a9df3d,True

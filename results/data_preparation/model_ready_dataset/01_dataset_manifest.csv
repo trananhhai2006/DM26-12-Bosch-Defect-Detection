@@ -1,0 +1,5 @@
+﻿split,relative_path,rows,defects,defect_rate_pct,model_columns,physical_columns,has_response,row_groups,selected_source_shards,bytes,sha256,id_min,id_max
+fit,datasets/fit.parquet,690157,5091.0,0.737658242979496,400,402,True,70,1543,169591947,4cfeee709c731a7f1dcb381d3f4dff6087bfee20437cb71dc2c425eecb55930f,4,2367495
+validation,datasets/validation.parquet,234178,712.0,0.30404222429092403,400,402,True,24,1543,55955682,16342dd9af539b8e0a0ea7550a763a86a06b139477e492a752e975d5100965d8,6,2367490
+holdout,datasets/holdout.parquet,236634,964.0,0.4073801736014267,400,402,True,24,1543,45378946,9e2e752f3cf08ae7e28b457d443b458b190d0630aa877529d353dc1fa027e011,7,2367492
+test,datasets/test.parquet,1183748,,,400,401,False,119,1543,291827330,cf5aa7333f3e009dded72f3f8d045b1fed52525a3676197eb3101f531b65ae01,1,2367494

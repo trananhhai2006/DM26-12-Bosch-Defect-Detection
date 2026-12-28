@@ -1,0 +1,14 @@
+{
+  "files": {
+    "completed_only.txt": "c7096fd39ca626d2b4e0de48e908a9c74f00a2b485968c5e29fd00ee799d7c15",
+    "global_et.joblib": "90b833bd5a7e027b368c71525ff1ad485167aaec6fa39ce4b6909ff2e64bbcdd",
+    "metrics.csv": "544a24ea27ea0da1d8bbaf04290d73e03a3b7136f597313197816d984e600c32",
+    "oof.parquet": "f0298e0fb8212558a1b3a41cc4e6eb3354cb47a355f0de04c42b8cc7deab6f03",
+    "rank_history_lgb.txt": "422c5b8381df1ba4b2975f0d9e93cad21fc56c5867fde52ceb36603f2767ab83",
+    "rank_history_specialist.txt": "2378f6e96037d5c43e0685f87ba05f88d7fdf82ae08d743da9723442b56c1917",
+    "specialist_et.joblib": "a336456669e61455afe5ca4e71e80a04d84acf52dd23ee0714e29601bacd600d",
+    "specialist_lgb.txt": "f23b7aecce4b1ed000a71c34accf5eaac674b4f1fb0a72daa85c140df365f85a",
+    "stack.json": "e36f9cc02886459fc88bce5390c80e43427efb961d3ae83a9f14069bd7a8a69c",
+    "validation.parquet": "fe9052e2144be7f3040ae668761995657d9c1860a8d480e5ef03b81fc8f213cc"
+  }
+}

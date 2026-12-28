@@ -1,0 +1,167 @@
+{
+  "status": "DONE",
+  "train_rows": 1183747,
+  "train_defects": 6879,
+  "test_rows": 1183748,
+  "focus_features": 17,
+  "undated_rows": 582,
+  "undated_defects": 2,
+  "cutoff": 1356.56,
+  "early_rows": 946531,
+  "late_rows": 236634,
+  "late_defects": 964,
+  "late_baseline_pct": 0.4073801736014267,
+  "early_products_crossing_cutoff": 2479,
+  "crossing_defects": 16,
+  "purged_early_rows": 944052,
+  "train_test_id_overlap": 0,
+  "id_first_date_spearman": 0.0019715587254576293,
+  "supported_proxy_groups": 92,
+  "model_runs": 24,
+  "inspection_budget": 0.01,
+  "models_skipped": false,
+  "tables_only": false,
+  "model_parameters": {
+    "max_iter": 40,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "learning_rate": 0.08,
+    "early_stopping": false,
+    "seed": 42
+  },
+  "model_comparison": [
+    {
+      "protocol": "random",
+      "scenario": "full_focus",
+      "ap": 0.05891292358463945,
+      "ap_lift": 10.138764188747324,
+      "recall_at_budget": 0.19054545454545455,
+      "precision_at_budget": 0.1106886354034643,
+      "detected_defects": 262,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "random",
+      "scenario": "without_S32",
+      "ap": 0.02961433511266824,
+      "ap_lift": 5.096551690946281,
+      "recall_at_budget": 0.06109090909090909,
+      "precision_at_budget": 0.035487959442332066,
+      "detected_defects": 84,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "random",
+      "scenario": "S32_only",
+      "ap": 0.03151790463650493,
+      "ap_lift": 5.424151160548878,
+      "recall_at_budget": 0.14254545454545456,
+      "precision_at_budget": 0.08280523869877482,
+      "detected_defects": 196,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "random",
+      "scenario": "missing_only",
+      "ap": 0.01642914134097256,
+      "ap_lift": 2.8274134051488735,
+      "recall_at_budget": 0.09745454545454546,
+      "precision_at_budget": 0.05661174482467258,
+      "detected_defects": 134,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal",
+      "scenario": "full_focus",
+      "ap": 0.015400458003028009,
+      "ap_lift": 3.780365123535819,
+      "recall_at_budget": 0.08402489626556017,
+      "precision_at_budget": 0.034220532319391636,
+      "detected_defects": 81,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal",
+      "scenario": "without_S32",
+      "ap": 0.004063785191352456,
+      "ap_lift": 0.9975412292225072,
+      "recall_at_budget": 0.00933609958506224,
+      "precision_at_budget": 0.0038022813688212928,
+      "detected_defects": 9,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal",
+      "scenario": "S32_only",
+      "ap": 0.014523991125730232,
+      "ap_lift": 3.5652179627033687,
+      "recall_at_budget": 0.08506224066390042,
+      "precision_at_budget": 0.034643008027038444,
+      "detected_defects": 82,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal",
+      "scenario": "missing_only",
+      "ap": 0.007081803620279535,
+      "ap_lift": 1.7383770932377878,
+      "recall_at_budget": 0.07157676348547717,
+      "precision_at_budget": 0.029150823827629912,
+      "detected_defects": 69,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal_purged",
+      "scenario": "full_focus",
+      "ap": 0.014717710189860352,
+      "ap_lift": 3.612770366252504,
+      "recall_at_budget": 0.08195020746887967,
+      "precision_at_budget": 0.033375580904098014,
+      "detected_defects": 79,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal_purged",
+      "scenario": "without_S32",
+      "ap": 0.00406231599596748,
+      "ap_lift": 0.9971805844292205,
+      "recall_at_budget": 0.00933609958506224,
+      "precision_at_budget": 0.0038022813688212928,
+      "detected_defects": 9,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal_purged",
+      "scenario": "S32_only",
+      "ap": 0.016211769884587245,
+      "ap_lift": 3.9795186253832133,
+      "recall_at_budget": 0.08713692946058091,
+      "precision_at_budget": 0.035487959442332066,
+      "detected_defects": 84,
+      "inspection_rows": 2367
+    },
+    {
+      "protocol": "temporal_purged",
+      "scenario": "missing_only",
+      "ap": 0.007081803620279535,
+      "ap_lift": 1.7383770932377878,
+      "recall_at_budget": 0.07157676348547717,
+      "precision_at_budget": 0.029150823827629912,
+      "detected_defects": 69,
+      "inspection_rows": 2367
+    }
+  ],
+  "seconds": 107.85,
+  "confirmed_leakage_from_bosch_semantics": "NOT_DETERMINED",
+  "notes": [
+    "Focused 17-feature audit, not exhaustive review of all raw columns or existing model code.",
+    "Focus selected using prior full-Train EDA; late result is exploratory and not independent final validation.",
+    "Random and temporal validation cohorts differ; AP comparisons account for prevalence using AP lift, but cannot prove leakage.",
+    "Purging uses last recorded Date < cutoff as a proxy; actual label availability is unknown.",
+    "All model encodings fit their training partition; no official Test labels used. Model fits are fixed diagnostic baselines, not tuned models.",
+    "Target encoding self-included score is intentionally invalid diagnostic; random OOF is not a causal/chronological encoder.",
+    "Horizon tables use observed D3852 timing only; Numeric/Categorical availability and final missing flags need process metadata.",
+    "High target association or ablation loss is not proof of target leakage. No features removed automatically.",
+    "Prediction time must be declared before production feature construction. Inspection budget uses ceil and Id tie-break."
+  ]
+}
