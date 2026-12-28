@@ -181,4 +181,4 @@ python -m pytest tests -q
 - [scikit-learn Documentation](https://scikit-learn.org/stable/)
 - [Báo cáo nghiệm thu V3](BAO_CAO_NGHIEM_THU_DM12_V3.md)
 
-**Nhóm 2 — Trần Anh Hải & Lê Trung Hiếu**
+**Trần Anh Hải & Lê Trung Hiếu**
