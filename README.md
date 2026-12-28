@@ -127,7 +127,7 @@ Từ 2.200 ứng viên ban đầu, bổ sung 675 đặc trưng để có 2.875 �
 | Accuracy | 86,73% | 84,39% |
 | ROC-AUC | 0,900545 | 0,864015 |
 | AP | 0,925001 | 0,884884 |
-| MCC | — | 0,696125 |
+| MCC | 0,7443 | 0,696125 |
 
 Ma trận nhầm lẫn Test (hàng là nhãn thực, cột là nhãn dự đoán):
 
