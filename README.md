@@ -17,7 +17,9 @@ Trường Đại học Thủy Lợi – Phân hiệu TP.HCM, ngành Trí tuệ n
 
 Dữ liệu huấn luyện gốc gồm 1.183.747 sản phẩm, trong đó 6.879 sản phẩm lỗi (khoảng 0,58%). Các thách thức chính là mất cân bằng nhãn, dữ liệu thiếu do tuyến sản xuất khác nhau, số chiều lớn và quan hệ thời gian giữa các sản phẩm.
 
-Mục tiêu thực nghiệm là đạt Precision, Recall và F1-score từ 70% trở lên trên giao thức đánh giá cân bằng 1:1.
+**Phạm vi kiểm chứng chỉ gồm mẫu 1:1.** Mốc 70% cho Precision, Recall và F1 là mục tiêu nội bộ của nhóm. Final đạt mốc này khi phân tích hồi cứu. Tại thời điểm sản phẩm vừa hoàn tất, 25/30 biến không bảo đảm có sẵn. Past-only dùng năm biến còn lại và đạt F1 47,09%.
+
+Xem [báo cáo nghiệm thu](BAO_CAO_NGHIEM_THU_DM12_V3.md), [kiểm tra dữ liệu](results/acceptance/v3_audit/balanced/checks.json) và [kết quả 1:1](results/acceptance/v3_audit/balanced/results.json).
 
 ## 3. Cài đặt và mở dự án
 
@@ -69,7 +71,7 @@ Dữ liệu gốc và các tệp trung gian lớn không được đưa lên Git
 code .
 ```
 
-Trong VS Code, mở thư mục `notebooks/`, chọn notebook tổng hợp chính thức (tên dự kiến `DM12_V3_FINAL.ipynb`), chọn **Select Kernel → Python Environments → dm12**. Xem các output đã lưu nếu có; chỉ chạy lại các cell khi đã chuẩn bị đầy đủ dữ liệu và tệp phụ thuộc. Không huấn luyện lại mô hình chỉ để xem kết quả nghiệm thu.
+Trong VS Code, mở thư mục `notebooks/`, chọn [notebook chính](notebooks/DM12_V3_FINAL.ipynb), chọn **Select Kernel → Python Environments → dm12**. Xem các output đã lưu nếu có; chỉ chạy lại các cell khi đã chuẩn bị đầy đủ dữ liệu và tệp phụ thuộc. Không huấn luyện lại mô hình chỉ để xem kết quả nghiệm thu.
 
 Có thể mở bằng Jupyter nếu đã cài đặt:
 
@@ -138,6 +140,16 @@ Ma trận nhầm lẫn Test (hàng là nhãn thực, cột là nhãn dự đoán
 
 Mô hình phát hiện đúng 739/964 sản phẩm lỗi. Cả ba chỉ số Precision, Recall và F1-score đều vượt mục tiêu 70% trong giao thức cân bằng. Kết quả cuối được lưu tại `results/modeling/competition_holdout/`; mô hình đã khóa tại `results/modeling/competition_fixed/no_membership_top30.txt` (nếu các tệp này được giữ trong bản phân phối).
 
+### Đối chứng cùng Test 1:1, ngưỡng 0,5
+
+| LightGBM | Cột | Precision | Recall | F1 | MCC | ROC-AUC | AP | TN / FP / FN / TP |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Final hồi cứu | 30 | 90,67% | 76,66% | 83,08% | 0,696125 | 0,864015 | 0,884884 | 888 / 76 / 225 / 739 |
+| Bỏ 25 biến, giữ History cũ | 5 | 55,14% | 41,18% | 47,15% | 0,07935 | 0,53616 | 0,55661 | 641 / 323 / 567 / 397 |
+| Past-only | 5 | 54,99% | 41,18% | 47,09% | 0,077160 | 0,535154 | 0,556171 | 639 / 325 / 567 / 397 |
+
+Past-only tính các trung bình F3857, F3865, F3855 trong một đơn vị Date và F3865 trong năm đơn vị Date. Chỉ lấy sản phẩm kết thúc sớm hơn, không lấy hàng đồng thời, yêu cầu ít nhất năm quan sát và cảm biến hiện tại có giá trị. Biến thứ năm là thời gian từ phép đo đầu tiên đến S33. Trong 20 lượt kiểm tra theo thứ hạng, Final tìm được 20 lỗi, Past-only tìm được 12. Trong nhóm 842 lỗi thiếu F3850, hai mô hình phát hiện lần lượt 624 và 286.
+
 ## 7. Phân công nhiệm vụ nhóm 2
 
 > Bảng phân công đề xuất để hai thành viên xác nhận và điều chỉnh theo công việc thực tế trước khi nộp báo cáo.
@@ -149,30 +161,35 @@ Mô hình phát hiện đúng 739/964 sản phẩm lỗi. Cả ba chỉ số Pre
 | Tiền xử lý | **Thiết kế chia tập theo thời gian, kiểm tra rò rỉ dữ liệu** | Kiểm tra chất lượng, chuyển đổi định dạng và hỗ trợ cân bằng dữ liệu |
 | Khai phá đặc trưng | **Phát triển History, đặc trưng liên sản phẩm, tái lập R1–R6 và tích hợp các nhóm đặc trưng** | Khai phá đặc trưng Missing, Station, Route; kiểm tra và giải thích kết quả |
 | Chọn đặc trưng | **Hợp nhất, sàng lọc, xếp hạng và chọn 30 đặc trưng** | Hỗ trợ đối chiếu thống kê, bảng biểu và chất lượng đặc trưng |
-| Mô hình | **Huấn luyện, so sánh cấu hình và khóa LightGBM cuối cùng** | Hỗ trợ tổng hợp kết quả, so sánh các chỉ số |
-| Đánh giá | **Tái lập đặc trưng Test, kiểm tra mô hình và đánh giá holdout** | Phân tích ma trận nhầm lẫn, hỗ trợ kiểm thử và trực quan hóa |
+| Mô hình | **Huấn luyện, so sánh cấu hình và khóa LightGBM cuối cùng** | Đối chứng Isolation Forest và LOF, phân tích ngân sách kiểm tra |
+| Đánh giá | **Tái lập đặc trưng Test, kiểm tra mô hình và đánh giá holdout** | Đối chiếu F3850, 225 FN và 76 FP, trực quan hóa SHAP |
 | Bàn giao | **Tích hợp notebook, mã nguồn, môi trường và GitHub** | Tổng hợp nội dung báo cáo, rà soát hình ảnh và chuẩn bị thuyết trình |
 
 Cả hai thành viên phối hợp kiểm tra kết quả, hoàn thiện báo cáo và chuẩn bị vấn đáp.
 
-## 8. Kiểm thử và tái lập
+## 8. Tái lập và kiểm thử 1:1
 
-Sau khi kích hoạt `dm12` và chuẩn bị các tệp phụ thuộc, có thể chạy bộ kiểm thử nếu pytest đã được cài:
+Chạy trong môi trường dm12 từ gốc repo. Đường kiểm toán V3 cần bốn CSV Numeric và Date của train và test Kaggle. Hai tệp test Kaggle không nhãn chỉ dùng để dựng lại các hàng lân cận của Final. Không có bước chấm điểm theo tỷ lệ thật trong hai lệnh audit.
 
 ```powershell
 $env:PYTHONPATH = "src"
-python -m pytest tests -q
+$env:OMP_NUM_THREADS = "3"
+$env:OPENBLAS_NUM_THREADS = "2"
+python src/acceptance.py --audit-raw --out results/acceptance/replay_1_1
+if ($LASTEXITCODE -ne 0) { throw "Audit failed" }
+python src/acceptance.py --audit-run --out results/acceptance/replay_1_1
+python -m pytest tests -q -p no:cacheprovider
 ```
 
-Đối chiếu kết quả với báo cáo nghiệm thu và các tệp kết quả đã lưu. Không thay đổi mô hình, ngưỡng hay danh sách đặc trưng dựa trên nhãn Test. Không mặc định toàn bộ pipeline có thể chạy chỉ từ bản clone vì các dữ liệu trung gian lớn đã bị loại khỏi Git.
+Bước đầu kiểm tra nguồn, chia tập, tái tạo 30 biến và đối soát điểm khóa. Bước hai chỉ nhận bản chiếu đã khớp mã băm, kiểm tra lại tỷ lệ 1:1 và huấn luyện đối chứng. Kết quả phát lại ở `results/acceptance/replay_1_1/`. Để chạy notebook khi thiếu Parquet cũ, dùng bản chiếu ở thư mục này. Các lệnh không sửa `competition_fixed` hay `competition_holdout`.
 
-## 9. Hạn chế và hướng phát triển
+Bộ kiểm thử trên máy có đủ dữ liệu cũ cho **40 đạt, 1 thất bại**. `test_fixed_manifest_lineage` phát hiện V5 tham chiếu mã băm V4 khác bản đang có. Xem mục 8 báo cáo. Một số kiểm thử chức năng V4/V5 cần Parquet không được đưa lên Git.
 
-- Test cân bằng 1:1 không đại diện cho tỷ lệ lỗi tự nhiên của dây chuyền; Precision trên dữ liệu thực tế có thể thấp hơn đáng kể.
-- Một số đặc trưng sử dụng thông tin sản phẩm kế tiếp, do đó kết quả thuộc bài toán phát hiện hồi cứu, không phải phát hiện thời gian thực.
-- Holdout đã được khảo sát trong các giai đoạn trước của dự án; không xem đây là kiểm định độc lập hoàn toàn của toàn bộ quá trình nghiên cứu.
-- Cần đánh giá thêm trên phân bố tự nhiên và xây dựng phiên bản chỉ sử dụng thông tin có sẵn tại thời điểm dự đoán.
-- Các đặc trưng tham khảo từ lời giải và nghiên cứu bên ngoài cần được ghi nguồn theo tài liệu nghiệm thu; không khẳng định vượt nghiên cứu khác khi giao thức đánh giá chưa tương đương.
+## 9. Giới hạn diễn giải
+
+- Có rò rỉ thời gian nếu dùng Final để cảnh báo ngay khi hoàn tất. 24 biến dùng hàng kế tiếp và một biến dùng cả chuỗi. Theo thứ tự tệp, 7 dòng Fit có hàng kế tiếp thuộc Test 1:1. Chưa phát hiện nhãn Test trực tiếp trong công thức.
+- Holdout từng được khảo sát. Cần chấm trên lô mới chưa xem với dữ liệu ghi nhận đúng thời điểm để kiểm định độc lập.
+- Mẫu 1:1 không thể dùng để dự báo Precision ở nhà máy. Không kết luận vượt các nghiên cứu Bosch có điều kiện chấm khác.
 
 ## 10. Tài liệu và nguồn dữ liệu
 

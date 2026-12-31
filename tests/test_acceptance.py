@@ -22,6 +22,111 @@ def work_dir():
         yield Path(directory)
 
 
+def test_final_neighbors_and_series_are_not_prefix_invariant():
+    ids = np.array([1, 3, 4])
+    starts = np.array([0., 1., 1.])
+    def features(keep):
+        order = np.argsort(ids[keep])
+        _, lengths, group = af.bosch_series(ids[keep][order], starts[keep][order])
+        _, following = af.competition_neighbors(ids[keep],order,np.array([1]),boundary=9999999)
+        return lengths[group[1]], following[0]
+    assert features(slice(0,2)) == (1,9999999)
+    assert features(slice(0,3)) == (2,-1)
+
+
+def test_final_sensor_history_excludes_ties_and_future():
+    t = np.array([0,1,2,3,4,5,5,6,7])
+    v = np.arange(len(t),dtype=float)
+    def mean(values, end):
+        return next(af.sensor_history(t[:end],values[:end],np.ones(end,bool),[5],5))[1]
+    assert mean(v,6)[5] == 2.
+    v[6:] = 999.
+    assert mean(v,len(t))[5] == 2.
+    assert np.isnan(mean(v,len(t))[4])
+
+
+def test_online_prefix_unordered_and_missing():
+    t = np.array([5, 1, 2, 0, 5, 4, 6, 3, 7, np.nan], float)
+    v = np.array([11, 1, 2, 0, 18, 4, 6, 3, np.nan, 10], float)
+    expected = ac.online_mean(t, v, 5)
+    np.testing.assert_allclose(expected[[0,4]], [2,2])
+    assert np.isnan(expected[[8,9]]).all()
+    v[t>=5] = 1000
+    np.testing.assert_allclose(ac.online_mean(t,v,5)[[0,4]], [2,2])
+    for cutoff in np.unique(t[np.isfinite(t)]):
+        mask = t<=cutoff
+        np.testing.assert_allclose(ac.online_mean(t,v,5)[mask],ac.online_mean(t[mask],v[mask],5),
+                                   equal_nan=True)
+
+
+def test_audit_rejects_extra_good_and_overlap():
+    n = 10182+1424+1928
+    idx = np.arange(n)
+    rows = pd.DataFrame(dict(Id=idx, Response=idx%2, end=idx, fit=idx<10182,
+                             validation=(idx>=10182)&(idx<11606), holdout=idx>=11606))
+    rows["17"] = rows["73"] = rows.fit
+    ac.balanced_contract(rows)
+    rows.loc[n-1,"Response"] = 0
+    with pytest.raises(ValueError, match="1:1 holdout"):
+        ac.balanced_contract(rows)
+    rows.loc[n-1,"Response"] = 1
+    rows.loc[[0,11606],"holdout"] = [True,False]
+    with pytest.raises(ValueError, match="overlap"):
+        ac.balanced_contract(rows)
+
+
+def test_final_budget_ties_and_block_metrics():
+    y = np.tile([0,1,0,1],100)
+    p = np.tile([.5,.9,.4,.5],100)
+    stats = ac.score_table(y,p)
+    assert [b["inspected"] for b in stats["budgets"].values()] == [2,4,8]
+    ci = ac.interval(y,p,np.repeat(np.arange(50),8),repeats=10)
+    for name, bounds in ci.items():
+        np.testing.assert_allclose(bounds,[stats[name]]*2)
+
+
+def test_final_fit_only_encodings():
+    n = 180
+    start = np.arange(n+30)
+    y = (start%2).astype("float64")
+    tokens = np.arange(len(start),dtype=np.int32)%4
+    zero = np.zeros_like(tokens)
+    args = (tokens, zero, np.arange(len(tokens)+1), np.arange(len(tokens)),
+            np.array([0]),np.array([0]),1,1)
+    def encoding():
+        return ac.vf.supervised(args,y,start,start,[],n,
+                                dict(hash_bits=4,risk_alpha=5.,ftrl_epochs=1))[0]
+    ref = encoding()
+    y[n:] = 1-y[n:]
+    np.testing.assert_allclose(ref[n:],encoding()[n:],equal_nan=True)
+    assert np.isfinite(ref[n:,1:]).any()
+
+
+def test_balanced_published_evidence():
+    checks = ac.ds.read_json(ac.AUDIT/"checks.json")
+    results = ac.ds.read_json(ac.AUDIT/"results.json")
+    frozen = ac.ds.read_json(ac.ROOT/"results/modeling/competition_holdout/00_summary.json")
+    assert results["protocol"] == checks["protocol"] == "1:1"
+    assert (results["n"],results["positives"]) == (1928,964)
+    assert checks["replay_rows"] == 13534
+    assert checks["future"]["s0"]["fit_to_holdout"] > 0
+    assert len(results["past"]) == 5
+    assert all(c==ac.ROUTE or c.startswith("online_hist__L3_S33_") for c in results["past"])
+    final = results["metrics"]["Final"]
+    for key in ("tn","fp","fn","tp","precision","recall","f1","auc","ap","mcc"):
+        assert final[key] == pytest.approx(frozen[key],abs=1e-12)
+    for m in [*results["metrics"].values(), *results["course"].values()]:
+        assert m["tn"]+m["fp"] == m["tp"]+m["fn"] == 964
+        assert m["f1"] == pytest.approx(2*m["tp"]/(964+m["tp"]+m["fp"]))
+        assert [b["inspected"] for b in m["budgets"].values()] == [10,20,39]
+    assert len(results["features"]) == 30
+    for key in ("FP","FN"):
+        rows = results["errors"][key]["cases"]
+        assert len({row[0] for row in rows}) == len(rows) == final[key.lower()]
+        assert all((row[1] >= .5) == (key=="FP") for row in rows)
+
+
+
 def test_nominal_extremes_missing_unknown_and_zero():
     levels = {"c": [-2147483648., 0., 16777216., 16777217.]}
     frame = pd.DataFrame({"c": [np.nan, -1., *levels["c"]]})
@@ -167,14 +272,20 @@ def fixed_run():
     root = Path(__file__).resolve().parents[1]
     v4 = root/"results/modeling"/vm.vf.REVIEW
     v5dir = v4.parent/"v5_history_1_1"
-    if not (v5dir/"00_summary.json").exists():
+    if not (v5dir/"00_summary.json").exists() or not (v5dir/"validation.parquet").exists():
         pytest.skip("Run V4/V5 --fixed-history before artifact checks")
     d = vm.fixed_inputs(root)
     assert vm.artifacts(v4)["feature_hash"]==d.params_hash
     vm.artifacts(v5dir)
     state = vm.bm.read_json(v5dir/"stack.json")
-    assert state["v4_sha"]==vm.sha(v4/"00_summary.json")
     return d,v4,v5dir,state
+
+
+def test_fixed_manifest_lineage():
+    # A broken historical link must fail independently of the eight functional checks.
+    base = Path(__file__).resolve().parents[1]/"results/modeling"
+    state = vm.bm.read_json(base/"v5_history_1_1/stack.json")
+    assert state["v4_sha"]==vm.sha(base/vm.vf.REVIEW/"00_summary.json")
 
 
 def test_fixed_manifest_history(fixed_run):

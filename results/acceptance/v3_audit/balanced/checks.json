@@ -1,0 +1,122 @@
+{
+  "protocol": "1:1",
+  "cutoffs": [
+    991.42,
+    1356.56
+  ],
+  "duplicates": {
+    "Final_fit_validation": 0,
+    "Past_fit_validation": 1,
+    "Final_fit_holdout": 0,
+    "Past_fit_holdout": 1,
+    "Final_validation_holdout": 0,
+    "Past_validation_holdout": 1
+  },
+  "future": {
+    "series_later_end": 540,
+    "s5": {
+      "fit_later": 6380,
+      "fit_to_holdout": 3,
+      "later": 486,
+      "tied": 436,
+      "kaggle": 967,
+      "unknown": 0
+    },
+    "s1": {
+      "fit_later": 3700,
+      "fit_to_holdout": 0,
+      "later": 628,
+      "tied": 970,
+      "kaggle": 950,
+      "unknown": 0
+    },
+    "s0": {
+      "fit_later": 6733,
+      "fit_to_holdout": 7,
+      "later": 434,
+      "tied": 200,
+      "kaggle": 0,
+      "unknown": 2
+    },
+    "s2": {
+      "fit_later": 1648,
+      "fit_to_holdout": 0,
+      "later": 264,
+      "tied": 1626,
+      "kaggle": 969,
+      "unknown": 0
+    },
+    "R3__end_next": {
+      "fit_later": 317,
+      "fit_to_holdout": 0,
+      "later": 52,
+      "tied": 1876,
+      "kaggle": 998,
+      "unknown": 0
+    },
+    "R3__total_next": {
+      "fit_later": 3665,
+      "fit_to_holdout": 1,
+      "later": 342,
+      "tied": 622,
+      "kaggle": 954,
+      "unknown": 0
+    },
+    "R2__station_next": {
+      "fit_later": 3652,
+      "fit_to_holdout": 0,
+      "later": 627,
+      "tied": 976,
+      "kaggle": 950,
+      "unknown": 0
+    },
+    "R5__min_Id_next": {
+      "fit_later": 3674,
+      "fit_to_holdout": 0,
+      "later": 629,
+      "tied": 970,
+      "kaggle": 955,
+      "unknown": 0
+    }
+  },
+  "model_sha256": "16bbac80f9b56148ec1abc80f4b6e15d202b7d1a599951263c17a352c2a9df3d",
+  "online_changes": {
+    "hist__L3_S33_F3857__mean_w1": 443,
+    "hist__L3_S33_F3865__mean_w1": 443,
+    "hist__L3_S33_F3865__mean_w5": 712,
+    "hist__L3_S33_F3855__mean_w1": 443
+  },
+  "numeric_above95": 540,
+  "sample_counts": {
+    "fit": [
+      5091,
+      5091
+    ],
+    "validation": [
+      712,
+      712
+    ],
+    "holdout": [
+      964,
+      964
+    ],
+    "17": [
+      5091,
+      5091
+    ],
+    "73": [
+      5091,
+      5091
+    ]
+  },
+  "rows": 23608,
+  "history_reference": 1161683,
+  "digests": {
+    "clean_candidates": "aa23ea43299937ef2a658f9fddaa72574c3e4e33db8582857336be288ac962dc",
+    "test_features30": "bf0fdb1cb4c947392c2bdea3b8dda08382a5b2cab9737a8823b36f8a78c4184f",
+    "validation": "0c151b834e6f2ba5bf3c02aff73a19fc350217f1031f768987c750f1e00f58e7",
+    "holdout": "c094be2010335c62d7fab992de44dd2af38904d977aa6b83ecb8382b459b73e9"
+  },
+  "replay_rows": 13534,
+  "projection_sha256": "ad5f9259722fa05398f5de8e34fd5ad071f8d689f5e34e600a89d650e637a223"
+}
