@@ -1,0 +1,3 @@
+file,rows,fields,sha256
+candidates.parquet,11606,2875,49a5a4cb476c615a74abecebbfc0b89ac44f288027525d38c1b9abc58ecb636f
+screened.parquet,11606,2313,aff762b58bed7c6ffedcf90d5bdcd29543a103511e247f403945f19a37272772

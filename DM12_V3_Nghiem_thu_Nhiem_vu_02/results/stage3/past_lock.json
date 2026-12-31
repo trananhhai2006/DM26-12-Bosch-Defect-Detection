@@ -1,0 +1,32 @@
+{
+  "stage": 3,
+  "algorithm": "Date ticks, strict earlier completions",
+  "columns": [
+    "fe__date__L3_S33__start_since_product_first",
+    "past__L3_S33_F3857__delta_w1",
+    "hist__L3_S33_F3857__mean_w1",
+    "past__L3_S33_F3865__delta_w1",
+    "hist__L3_S33_F3865__mean_w1",
+    "hist__L3_S33_F3865__mean_w5",
+    "past__L3_S33_F3855__delta_w1",
+    "hist__L3_S33_F3855__mean_w1",
+    "past__L3_S33_F3859__delta_w1",
+    "past__L3_S30_F3494__delta_w1",
+    "past__L3_S30_F3754__delta_w1",
+    "past__L3_S30_F3744__delta_w1",
+    "past__L3_S38_F3952__delta_w1",
+    "past__completed_same_start",
+    "past__S33_completion_gap",
+    "past__duration_mean_w1",
+    "past__duration_delta_w1"
+  ],
+  "min_history": 5,
+  "window_ticks": [
+    100,
+    500
+  ],
+  "sha256_lf": {
+    "src/past_only.py": "cd847b7b5ada496b59c60b86c91565b380dbbbf40aa8856849e1e5399409e0df",
+    "src/stage3_source.py": "f944bc862f7984f10a4919cea5b7496f88cfa9df71a589c4df626386ced6a643"
+  }
+}

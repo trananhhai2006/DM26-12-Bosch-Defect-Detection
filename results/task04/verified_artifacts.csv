@@ -1,0 +1,59 @@
+folder,name,verified,available,method
+data_preparation/v4_history_1_1,active.parquet,True,True,exact
+data_preparation/v4_history_1_1,categorical.parquet,True,True,exact
+data_preparation/v4_history_1_1,date.parquet,True,True,exact
+data_preparation/v4_history_1_1,date_route.parquet,True,True,exact
+data_preparation/v4_history_1_1,fit_ranking.csv,True,True,exact
+data_preparation/v4_history_1_1,history.json,True,True,exact
+data_preparation/v4_history_1_1,history_fit-only.parquet,True,True,exact
+data_preparation/v4_history_1_1,history_online.parquet,True,True,exact
+data_preparation/v4_history_1_1,history_quality.csv,True,True,exact
+data_preparation/v4_history_1_1,inventory.parquet,False,False,missing
+data_preparation/v4_history_1_1,inventory_values.parquet,False,False,missing
+data_preparation/v4_history_1_1,membership.parquet,True,True,exact
+data_preparation/v4_history_1_1,mining.json,True,True,exact
+data_preparation/v4_history_1_1,mining.parquet,True,True,exact
+data_preparation/v4_history_1_1,numeric.parquet,True,True,exact
+data_preparation/v4_history_1_1,prior160.parquet,True,True,reconstruction
+data_preparation/v4_history_1_1,ranking.json,True,True,exact
+data_preparation/v4_history_1_1,source.json,True,True,exact
+data_preparation/v4_history_1_1,top400.parquet,False,False,missing
+modeling/v4_history_1_1,acceptance160.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_anomaly.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_categorical.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_cross.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_graph.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_history.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_missing.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_numeric.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_route.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_sensor.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_sequence.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,drop_station.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,fit_only.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,full.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,gain.csv,True,True,exact
+modeling/v4_history_1_1,metrics.csv,True,True,exact
+modeling/v4_history_1_1,outside_history_100.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,outside_history_150.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,outside_history_20.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,outside_history_200.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,outside_history_50.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,ranked700.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,screened.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,sets.json,True,True,exact
+modeling/v4_history_1_1,top400.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,top400_history.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,top700.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,top700_history.txt,True,True,restore final CRLF
+modeling/v4_history_1_1,validation.parquet,False,False,missing
+modeling/v5_history_1_1,completed_only.txt,True,True,restore final CRLF
+modeling/v5_history_1_1,global_et.joblib,True,True,exact
+modeling/v5_history_1_1,metrics.csv,True,True,exact
+modeling/v5_history_1_1,oof.parquet,False,False,missing
+modeling/v5_history_1_1,rank_history_lgb.txt,True,True,restore final CRLF
+modeling/v5_history_1_1,rank_history_specialist.txt,True,True,restore final CRLF
+modeling/v5_history_1_1,specialist_et.joblib,True,True,exact
+modeling/v5_history_1_1,specialist_lgb.txt,True,True,restore final CRLF
+modeling/v5_history_1_1,stack.json,True,True,exact
+modeling/v5_history_1_1,validation.parquet,False,False,missing

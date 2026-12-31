@@ -1,5 +1,13 @@
 # DM26-12 — Phát hiện sản phẩm lỗi trên dây chuyền Bosch
 
+## Nhiệm vụ 04
+
+Xem [báo cáo §25](BAO_CAO_NGHIEM_THU_DM12_V3.md#task04), [notebook 04](notebooks/DM12_V3_NV04.ipynb), [hướng dẫn chạy và thời gian dự kiến](results/task04/REPRODUCE.md), [môi trường](results/task04/requirements.txt), [PDF](results/task04/Bao_cao_DM26_12.pdf), [Word](results/task04/Bao_cao_DM26_12.docx), [slide](results/task04/Thuyet_trinh_DM26_12.pptx) và [đối chiếu đề cương](results/task04/course_check.md).
+
+Đã tái lập từ sáu CSV với 37 tệp trùng byte, khớp 2.875 quyết định lọc và 2.315 thứ hạng Fit. Trên Test 1:1 cùng quy tắc ngưỡng Validation, F1 trung bình 17 biến đạt 50,10% và nhánh 99 biến đạt 42,51%. Tại 1% trên Test tự nhiên, hai nhánh bắt 111,4 và 112 lỗi trong 964. Chưa có bằng chứng để thay baseline. Mục tiêu 70% chưa đạt. Còn tám kiểm thử lịch sử bị chặn và chưa có lô độc lập.
+
+Mã mới bắt đầu bằng t04_ trong src. Thư mục results/task04 chứa mô hình, bảng điểm, biểu đồ, logs và hồ sơ. Các mục bên dưới lưu quy trình V3 trước đợt này. Phân công mới chỉ là đề xuất. AI hỗ trợ phân tích, mã và tài liệu.
+
 **Nhóm 2 | Đồ án Khai phá dữ liệu | Phiên bản V3**
 
 Trường Đại học Thủy Lợi – Phân hiệu TP.HCM, ngành Trí tuệ nhân tạo.
@@ -19,78 +27,25 @@ Dữ liệu huấn luyện gốc gồm 1.183.747 sản phẩm, trong đó 6.879 
 
 Mục tiêu thực nghiệm là đạt Precision, Recall và F1-score từ 70% trở lên trên giao thức đánh giá cân bằng 1:1.
 
-## 3. Cài đặt và mở dự án
+## 3. Nghiệm thu Giai đoạn 4–6
 
-### 3.1. Tải mã nguồn
+Dùng [RUNBOOK](RUNBOOK.md) để cài môi trường, kiểm tra gói và chạy [notebook](notebooks/DM12_V3_FINAL.ipynb). [Báo cáo §§22–24](BAO_CAO_NGHIEM_THU_DM12_V3.md#stage-04) và [MANIFEST](MANIFEST.md) ghi phạm vi chi tiết.
 
-Yêu cầu: Git, Anaconda hoặc Miniconda, Python 3.11 và VS Code (khuyến nghị cài extension Python và Jupyter).
+| Holdout 236.634 Id, 964 lỗi | Precision | Recall | F1 | MCC | Lỗi bắt ở top 1% |
+|---|---:|---:|---:|---:|---:|
+| Final hồi cứu 30 biến, 0,5 |3,84%|76,66%|7,31%|0,1602|213|
+| Past-only 17, trung bình 5 seed tại ngưỡng Validation |8,83%|10,68%|9,66%|0,0930|111,4|
 
-```powershell
-git clone https://github.com/trananhhai2006/DM26-12-Bosch-Defect-Detection.git
-cd DM26-12-Bosch-Defect-Detection
-```
+Chỉ Final trên mẫu 1:1 hồi cứu đạt cả ba mục tiêu 70%. Final có thông tin tương lai. Holdout theo Date đã dùng lại. Chưa kiểm định độc lập hoặc chứng minh điều kiện triển khai. [Thí nghiệm riêng theo đề cương](results/course/budget.csv) phát hiện 5 lỗi bằng IF, 30 bằng LOF và 93 bằng LightGBM với 509 nhãn Fit khi kiểm tra 1%. [Đối chiếu nguồn](results/stage5/comparison.md) ghi các khác biệt về giao thức.
 
-Nếu đã tải ZIP, giải nén và mở terminal tại thư mục chứa `src/`, `notebooks/` và `environment.yml`.
+![Ngân sách kiểm tra](results/stage6/budget.png)
 
-### 3.2. Cài đặt môi trường dm12
+## 4. Cấu trúc
 
-Ưu tiên sử dụng môi trường Conda đã xuất từ máy thực nghiệm:
-
-```powershell
-conda env create -f environment.yml
-conda activate dm12
-```
-
-Nếu môi trường đã tồn tại, có thể dùng `conda env update -n dm12 -f environment.yml` hoặc kích hoạt môi trường hiện có. Phương án thay thế bằng pip (không cần thực hiện cả hai cách):
-
-```powershell
-conda create -n dm12 python=3.11 -y
-conda activate dm12
-python -m pip install -r requirements.txt
-```
-
-Các tệp môi trường được xuất trên Windows; nếu có gói hoặc đường dẫn riêng của máy thực nghiệm, cần điều chỉnh tương ứng. Kiểm tra môi trường:
-
-```powershell
-python --version
-python -m pip check
-python -c "import pandas, numpy, sklearn, lightgbm, pyarrow; print('IMPORT OK')"
-```
-
-### 3.3. Chuẩn bị dữ liệu
-
-Tải dữ liệu từ Kaggle sau khi chấp nhận điều khoản cuộc thi. Giải nén các tệp `train_numeric.csv`, `train_categorical.csv`, `train_date.csv`, `test_numeric.csv`, `test_categorical.csv`, `test_date.csv` và `sample_submission.csv` vào `data/raw/` theo cấu trúc pipeline.
-
-Dữ liệu gốc và các tệp trung gian lớn không được đưa lên GitHub. Cần tái tạo hoặc khôi phục các tệp trung gian mà notebook yêu cầu trước khi chạy lại toàn bộ. Tập Test có nhãn trong đồ án là holdout trích từ dữ liệu train gốc, không phải tập test chính thức không nhãn của Kaggle.
-
-### 3.4. Mở notebook
-
-```powershell
-code .
-```
-
-Trong VS Code, mở thư mục `notebooks/`, chọn notebook tổng hợp chính thức (tên dự kiến `DM12_V3_FINAL.ipynb`), chọn **Select Kernel → Python Environments → dm12**. Xem các output đã lưu nếu có; chỉ chạy lại các cell khi đã chuẩn bị đầy đủ dữ liệu và tệp phụ thuộc. Không huấn luyện lại mô hình chỉ để xem kết quả nghiệm thu.
-
-Có thể mở bằng Jupyter nếu đã cài đặt:
-
-```powershell
-python -m jupyter notebook
-```
-
-## 4. Cấu trúc dự án
-
-```text
-DM26-12-Bosch-Defect-Detection/
-├── README.md
-├── requirements.txt
-├── environment.yml
-├── BAO_CAO_NGHIEM_THU_DM12_V3.md
-├── notebooks/       # Notebook tổng hợp quy trình và hình ảnh
-├── src/             # Mã nguồn xử lý, khai phá, chọn đặc trưng và mô hình
-├── tests/           # Kiểm thử
-├── results/         # Kết quả, hình ảnh và mô hình được lưu
-└── data/raw/        # Dữ liệu tải riêng, không đưa lên GitHub
-```
+- src và tests chứa mã Python và kiểm thử.
+- results/stage3 lưu minh chứng kiểm toán. results/stage4 lưu khóa, mô hình, điểm, bootstrap và chi phí.
+- results/stage5 lưu đối chiếu, results/course lưu thí nghiệm học phần, results/stage6 lưu minh họa và phân tích trường hợp.
+- Các mục 5–6 sau mô tả baseline lịch sử. Số cột sàng lọc theo bảng lưu, chưa xác minh đầy đủ từ ma trận gốc.
 
 ## 5. Quy trình thực hiện
 
@@ -117,7 +72,7 @@ DM26-12-Bosch-Defect-Detection/
 
 Từ 2.200 ứng viên ban đầu, bổ sung 675 đặc trưng để có 2.875 ứng viên. Loại 11 đặc trưng toàn NaN, 121 đặc trưng hằng và 428 đặc trưng trùng lặp, còn 2.315 đặc trưng để xếp hạng. Mô hình cuối sử dụng 30 đặc trưng, ngưỡng 0,5 và seed 42.
 
-## 6. Kết quả thực nghiệm chính thức
+## 6. Kết quả Final hồi cứu trên Test 1:1
 
 | Chỉ số | Validation 1:1 | Test 1:1 |
 |---|---:|---:|
@@ -153,32 +108,8 @@ Mô hình phát hiện đúng 739/964 sản phẩm lỗi. Cả ba chỉ số Pre
 | Đánh giá | **Tái lập đặc trưng Test, kiểm tra mô hình và đánh giá holdout** | Phân tích ma trận nhầm lẫn, hỗ trợ kiểm thử và trực quan hóa |
 | Bàn giao | **Tích hợp notebook, mã nguồn, môi trường và GitHub** | Tổng hợp nội dung báo cáo, rà soát hình ảnh và chuẩn bị thuyết trình |
 
-Cả hai thành viên phối hợp kiểm tra kết quả, hoàn thiện báo cáo và chuẩn bị vấn đáp.
+Chưa xác nhận đóng góp thực tế hoặc tỷ lệ từng người. Xem báo cáo §24.3 về bằng chứng còn thiếu và việc sử dụng AI.
 
-## 8. Kiểm thử và tái lập
+## 8. Kiểm thử
 
-Sau khi kích hoạt `dm12` và chuẩn bị các tệp phụ thuộc, có thể chạy bộ kiểm thử nếu pytest đã được cài:
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m pytest tests -q
-```
-
-Đối chiếu kết quả với báo cáo nghiệm thu và các tệp kết quả đã lưu. Không thay đổi mô hình, ngưỡng hay danh sách đặc trưng dựa trên nhãn Test. Không mặc định toàn bộ pipeline có thể chạy chỉ từ bản clone vì các dữ liệu trung gian lớn đã bị loại khỏi Git.
-
-## 9. Hạn chế và hướng phát triển
-
-- Test cân bằng 1:1 không đại diện cho tỷ lệ lỗi tự nhiên của dây chuyền; Precision trên dữ liệu thực tế có thể thấp hơn đáng kể.
-- Một số đặc trưng sử dụng thông tin sản phẩm kế tiếp, do đó kết quả thuộc bài toán phát hiện hồi cứu, không phải phát hiện thời gian thực.
-- Holdout đã được khảo sát trong các giai đoạn trước của dự án; không xem đây là kiểm định độc lập hoàn toàn của toàn bộ quá trình nghiên cứu.
-- Cần đánh giá thêm trên phân bố tự nhiên và xây dựng phiên bản chỉ sử dụng thông tin có sẵn tại thời điểm dự đoán.
-- Các đặc trưng tham khảo từ lời giải và nghiên cứu bên ngoài cần được ghi nguồn theo tài liệu nghiệm thu; không khẳng định vượt nghiên cứu khác khi giao thức đánh giá chưa tương đương.
-
-## 10. Tài liệu và nguồn dữ liệu
-
-- [Bosch Production Line Performance — Kaggle](https://www.kaggle.com/competitions/bosch-production-line-performance)
-- [LightGBM Documentation](https://lightgbm.readthedocs.io/)
-- [scikit-learn Documentation](https://scikit-learn.org/stable/)
-- [Báo cáo nghiệm thu V3](BAO_CAO_NGHIEM_THU_DM12_V3.md)
-
-**Trần Anh Hải & Lê Trung Hiếu**
+Sáu [kiểm thử mới](results/stage4/tests.log) và [hai kiểm tra bàn giao](results/stage6/delivery.log) đã đạt. Fixture V4/V5 cũ thiếu active.parquet và population.parquet. Lệnh tái lập ở [RUNBOOK](RUNBOOK.md).

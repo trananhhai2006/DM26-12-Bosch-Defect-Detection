@@ -1,0 +1,4 @@
+part1,part2,shared_hashes,equal_pairs
+fit,validation,0,0
+fit,holdout,0,0
+validation,holdout,0,0

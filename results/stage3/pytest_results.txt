@@ -1,0 +1,30 @@
+python -m pytest -v --tb=short --no-header -p no:cacheprovider tests/test_past_only.py
+Python 3.11.9
+============================= test session starts =============================
+collecting ... collected 21 items
+
+tests/test_past_only.py::test_mutate_future[synthetic] PASSED            [  4%]
+tests/test_past_only.py::test_append_future[synthetic] PASSED            [  9%]
+tests/test_past_only.py::test_flip_evaluation_labels[synthetic] PASSED   [ 14%]
+tests/test_past_only.py::test_fit_is_fixed[synthetic] PASSED             [ 19%]
+tests/test_past_only.py::test_rus_only_projects[synthetic] PASSED        [ 23%]
+tests/test_past_only.py::test_unfinished_excluded[synthetic] PASSED      [ 28%]
+tests/test_past_only.py::test_simultaneous[synthetic] PASSED             [ 33%]
+tests/test_past_only.py::test_replay[synthetic] PASSED                   [ 38%]
+tests/test_past_only.py::test_missing_and_cold_start[synthetic] PASSED   [ 42%]
+tests/test_past_only.py::test_mutate_future[bosch] PASSED                [ 47%]
+tests/test_past_only.py::test_append_future[bosch] PASSED                [ 52%]
+tests/test_past_only.py::test_flip_evaluation_labels[bosch] PASSED       [ 57%]
+tests/test_past_only.py::test_fit_is_fixed[bosch] PASSED                 [ 61%]
+tests/test_past_only.py::test_rus_only_projects[bosch] PASSED            [ 66%]
+tests/test_past_only.py::test_unfinished_excluded[bosch] PASSED          [ 71%]
+tests/test_past_only.py::test_simultaneous[bosch] PASSED                 [ 76%]
+tests/test_past_only.py::test_replay[bosch] PASSED                       [ 80%]
+tests/test_past_only.py::test_missing_and_cold_start[bosch] PASSED       [ 85%]
+tests/test_past_only.py::test_left_boundary_and_minimum PASSED           [ 90%]
+tests/test_past_only.py::test_full_bosch_prefix_and_sampling PASSED      [ 95%]
+tests/test_past_only.py::test_legacy_stream_explains_history_difference PASSED [100%]
+
+============================= 21 passed in 9.89s ==============================
+
+Exit code 0
